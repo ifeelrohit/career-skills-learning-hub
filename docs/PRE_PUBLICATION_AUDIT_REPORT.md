@@ -16,12 +16,15 @@
   - `--color-white: #FFFFFF`
   - `--color-tangerine: #F28C28`
 - **Typography Scale:** `h1` `2rem`, `h2` `1.35rem`, `h3` `1.1rem`, body `1rem` (`16px`), `max-width: 68ch` on paragraphs.
-- **WCAG 2.2 AA Contrast Results:**
+- **WCAG 2.2 AA Contrast & Focus Indicator Results:**
   - Emerald (`#0F5C45`) on White (`#FFFFFF`): **7.86:1** (Pass AAA/AA)
   - White (`#FFFFFF`) on Emerald (`#0F5C45`): **7.86:1** (Pass AAA/AA)
+  - Focus indicators: **Corrected** from Tangerine (`2.45:1` on White, fail) to **Emerald (`#0F5C45`, `7.86:1`)** on White backgrounds and **White (`#FFFFFF`, `7.86:1`)** inside the Emerald `header`.
   - Primary Text (`#0F172A`) on White (`#FFFFFF`): **17.85:1** (Pass AAA/AA)
   - Muted Text (`#475569`) on White (`#FFFFFF`): **7.58:1** (Pass AAA/AA)
-  - Tangerine (`#F28C28`) used strictly for accent borders, progress milestones, and focus rings—never for normal text on White or White text on Tangerine.
+  - Tangerine (`#F28C28`) used strictly for decorative accents (header bottom border, `.card-accent` left border, progress milestone border).
+- **Real Browser Validation (Headless Chrome):**
+  - Captured and inspected rendered screenshots at `1440x900` (`home_1440.png`, `roadmap_1440.png`, `mod01_1440.png`) and `360x800` (`home_360.png`). All routes returned HTTP `200` with zero JS/CSS load failures.
 
 ## 3. Accessibility & Learning Experience
 - Semantic HTML5 landmarks (`header`, `nav`, `main`, `article`, `section`, `footer`), visible `:focus-visible` outlines, `prefers-reduced-motion` support, and text-labelled status badges.
