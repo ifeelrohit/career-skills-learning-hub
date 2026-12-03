@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Data Analytics Learning Hub</title>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="./index.html">Data Analytics Learning Hub</a>
+      <nav aria-label="Main navigation">
+        <a href="./index.html">Dashboard</a>
+        <a href="./roadmap.html">Roadmap</a>
+        <a href="./projects.html" aria-current="page">Projects</a>
+        <a href="./interview-prep.html">Interview Prep</a>
+        <a href="./resources.html">Resources</a>
+        <a href="./about.html">About</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <h1>Practical Project Roadmap (8 Projects)</h1>
+    <p>All projects are currently <strong>Planned</strong> and tailored to real-world business operations, finance, inventory, and procurement.</p>
+    <div id="projects-list" class="grid grid-2"></div>
+  </main>
+  <footer><p>Data Analytics Learning Hub</p></footer>
+  <script src="./assets/js/app.js"></script>
+  <script>
+    loadCurriculum().then(data => {
+      document.getElementById('projects-list').innerHTML = data.projects.map(pr => `
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge">${pr.id} &bull; ${pr.level}</span>
+            <span class="badge badge-pending">${pr.status}</span>
+          </div>
+          <h2 style="margin:0.5rem 0;">${pr.title}</h2>
+          <p><strong>Business Problem:</strong> ${pr.problem}</p>
+          <p><strong>Tools:</strong> ${pr.tools.join(', ')}</p>
+          <p><strong>Deliverables:</strong> ${pr.deliverables.join(', ')}</p>
+          <p style="font-size:0.9rem;color:var(--muted);">Related Modules: ${pr.modules.join(', ')}</p>
+        </article>`).join('');
+    });
+  </script>
+</body>
+</html>

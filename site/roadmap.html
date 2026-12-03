@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Roadmap — Data Analytics Learning Hub</title>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="./index.html">Data Analytics Learning Hub</a>
+      <nav aria-label="Main navigation">
+        <a href="./index.html">Dashboard</a>
+        <a href="./roadmap.html" aria-current="page">Roadmap</a>
+        <a href="./projects.html">Projects</a>
+        <a href="./interview-prep.html">Interview Prep</a>
+        <a href="./resources.html">Resources</a>
+        <a href="./about.html">About</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <h1>Complete 14-Module Learning Roadmap</h1>
+    <p>Follow modules in dependency order. No module is marked completed by default.</p>
+    <div id="roadmap-list" class="grid grid-2"></div>
+  </main>
+  <footer><p>Data Analytics Learning Hub</p></footer>
+  <script src="./assets/js/app.js"></script>
+  <script>
+    loadCurriculum().then(data => {
+      const p = getProgress();
+      document.getElementById('roadmap-list').innerHTML = data.modules.map(m => {
+        const st = p.moduleStatus[m.id] || 'Not Started';
+        const prereq = m.prerequisites.length ? m.prerequisites.join(', ') : 'None';
+        return `<article class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <span class="badge">${m.id}</span>
+            ${statusBadge(st)}
+          </div>
+          <h2 style="margin:0.5rem 0;">${m.number}. ${m.title}</h2>
+          <p style="font-size:0.9rem;color:var(--muted);">Domain: ${m.domain} | Prerequisites: ${prereq}</p>
+          <p>${m.objectives[0]}</p>
+          <a class="btn" href="./modules/module.html?id=${m.id}">Open Module</a>
+        </article>`;
+      }).join('');
+    });
+  </script>
+</body>
+</html>

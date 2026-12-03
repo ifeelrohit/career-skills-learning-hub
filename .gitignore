@@ -1,0 +1,8 @@
+.env
+*.mp4
+*.jpg
+*.png
+*.xlsx
+node_modules/
+.DS_Store
+Thumbs.db

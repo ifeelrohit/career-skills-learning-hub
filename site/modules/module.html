@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module — Data Analytics Learning Hub</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="../index.html">Data Analytics Learning Hub</a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html">Dashboard</a>
+        <a href="../roadmap.html">Roadmap</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../interview-prep.html">Interview Prep</a>
+        <a href="../resources.html">Resources</a>
+        <a href="../about.html">About</a>
+      </nav>
+    </div>
+  </header>
+  <main id="module-container"><p>Loading module...</p></main>
+  <footer><p>Data Analytics Learning Hub</p></footer>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const modId = params.get('id') || 'MOD-01';
+    loadCurriculum().then(data => {
+      const idx = data.modules.findIndex(m => m.id === modId);
+      const m = data.modules[idx] || data.modules[0];
+      const p = getProgress();
+      p.currentModule = m.id;
+      if (!p.moduleStatus[m.id]) p.moduleStatus[m.id] = 'In Progress';
+      saveProgress(p);
+
+      const prev = idx > 0 ? data.modules[idx - 1] : null;
+      const next = idx < data.modules.length - 1 ? data.modules[idx + 1] : null;
+
+      let lessonsHtml = '';
+      if (m.contentStatus === 'ready' && m.lessons) {
+        lessonsHtml = m.lessons.map(l => `<div class="card" style="margin-bottom:0.75rem;"><h3>${l.id}: ${l.title}</h3><p>${l.body}</p></div>`).join('');
+      } else {
+        lessonsHtml = `<div class="card"><span class="badge badge-pending">Content Pending</span><p>Detailed step-by-step lessons for ${m.id} are not yet authored. Use the topics, assignment, and completion criteria below as your study guide.</p></div>`;
+      }
+
+      let quizHtml = '';
+      if (m.quiz) {
+        quizHtml = `<section class="card" style="margin-top:1rem;"><h2>Knowledge Check (${m.quiz.length} Questions)</h2>
+          <form id="quiz-form">${m.quiz.map((q, qi) => `<fieldset style="border:none;margin-bottom:1rem;padding:0;"><legend><strong>${qi+1}. ${q.q}</strong></legend>${q.options.map((opt, oi) => `<label style="display:block;"><input type="radio" name="q${qi}" value="${oi}"> ${opt}</label>`).join('')}</fieldset>`).join('')}
+          <button type="submit" class="btn">Submit Knowledge Check</button></form><p id="quiz-result"></p></section>`;
+      }
+
+      document.getElementById('module-container').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+          <h1>${m.id}: ${m.title}</h1>
+          ${statusBadge(p.moduleStatus[m.id])}
+        </div>
+        <p style="color:var(--muted);">Domain: ${m.domain} | Source: ${m.provenance} | Prerequisites: ${m.prerequisites.length ? m.prerequisites.join(', ') : 'None'}</p>
+        <section class="card" style="margin-bottom:1rem;"><h2>Learning Objectives</h2><ul>${m.objectives.map(o => `<li>${o}</li>`).join('')}</ul></section>
+        <h2>Lessons</h2>${lessonsHtml}
+        <section class="card" style="margin-top:1rem;"><h2>Practical Assignment &amp; Completion Criteria</h2><p><strong>Assignment:</strong> ${m.assignment}</p><p><strong>Criteria:</strong> ${m.completionCriteria}</p>
+        <button id="complete-btn" class="btn">Mark Module Completed</button></section>
+        ${quizHtml}
+        <div style="display:flex;justify-content:space-between;margin-top:1.5rem;">
+          ${prev ? `<a class="btn btn-secondary" href="./module.html?id=${prev.id}">&larr; ${prev.id}</a>` : '<span></span>'}
+          ${next ? `<a class="btn" href="./module.html?id=${next.id}">${next.id} &rarr;</a>` : '<span></span>'}
+        </div>`;
+
+      if (m.quiz) {
+        document.getElementById('quiz-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          let score = 0;
+          m.quiz.forEach((q, qi) => {
+            const sel = document.querySelector(`input[name="q${qi}"]:checked`);
+            if (sel && Number(sel.value) === q.answer) score++;
+          });
+          const prog = getProgress();
+          prog.quizScores[m.id] = `${score}/${m.quiz.length}`;
+          saveProgress(prog);
+          document.getElementById('quiz-result').textContent = `Score: ${score}/${m.quiz.length}`;
+        });
+      }
+
+      document.getElementById('complete-btn').addEventListener('click', () => {
+        if (confirm(`Confirm you have completed the practical assignment and knowledge check for ${m.id}?`)) {
+          const prog = getProgress();
+          prog.moduleStatus[m.id] = 'Completed';
+          saveProgress(prog);
+          location.reload();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

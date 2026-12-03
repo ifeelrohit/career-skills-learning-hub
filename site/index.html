@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Analytics Learning Hub</title>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="./index.html">Data Analytics Learning Hub</a>
+      <nav aria-label="Main navigation">
+        <a href="./index.html" aria-current="page">Dashboard</a>
+        <a href="./roadmap.html">Roadmap</a>
+        <a href="./projects.html">Projects</a>
+        <a href="./interview-prep.html">Interview Prep</a>
+        <a href="./resources.html">Resources</a>
+        <a href="./about.html">About</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="card" style="margin-bottom:1.5rem;">
+      <h1>Data Analytics Learning Hub</h1>
+      <p>A structured, practical learning roadmap covering data fundamentals, Excel, SQL, Python, statistics, visualisation, Power BI, business analytics, and real-world projects.</p>
+      <div class="progress-bar" aria-label="Overall progress"><div id="overall-fill" class="progress-fill"></div></div>
+      <p id="progress-summary">Loading progress...</p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1rem;">
+        <a id="continue-btn" class="btn" href="./modules/module.html?id=MOD-01">Continue Learning</a>
+        <a class="btn btn-secondary" href="./roadmap.html">View Full Roadmap</a>
+        <button class="btn btn-secondary" onclick="exportProgress()">Export Progress</button>
+        <label class="btn btn-secondary" style="cursor:pointer;">Import Progress<input type="file" accept=".json" hidden onchange="importProgress(this)"></label>
+        <button class="btn btn-danger" onclick="resetProgress()">Reset Progress</button>
+      </div>
+    </section>
+
+    <section class="grid grid-3">
+      <div class="card"><h2>14 Modules</h2><p>Dependency-ordered from Data Fundamentals to Portfolio &amp; GitHub.</p><a href="./roadmap.html">Explore Roadmap &rarr;</a></div>
+      <div class="card"><h2>8 Projects</h2><p>Sales, Finance, Loan TAT, Inventory, Procurement, Productivity, KPIs &amp; Capstone.</p><a href="./projects.html">View Projects &rarr;</a></div>
+      <div class="card"><h2>Interview Bank</h2><p>5 difficulty levels with explanations, examples, and follow-up questions.</p><a href="./interview-prep.html">Practice Questions &rarr;</a></div>
+    </section>
+  </main>
+  <footer><p>Progress is saved locally in your browser (localStorage). It does not sync automatically across devices.</p></footer>
+  <script src="./assets/js/app.js"></script>
+  <script>
+    loadCurriculum().then(data => {
+      const p = getProgress();
+      const completed = Object.values(p.moduleStatus).filter(s => s === 'Completed').length;
+      const pct = Math.round((completed / data.modules.length) * 100);
+      document.getElementById('overall-fill').style.width = pct + '%';
+      const curMod = data.modules.find(m => m.id === p.currentModule) || data.modules[0];
+      document.getElementById('progress-summary').textContent = `${completed} of ${data.modules.length} modules completed (${pct}%). Current: ${curMod.id} — ${curMod.title}`;
+      document.getElementById('continue-btn').href = `./modules/module.html?id=${curMod.id}`;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+{
+  "meta": {
+    "title": "Data Analytics Learning Hub",
+    "totalModules": 14,
+    "totalDomains": 11,
+    "totalProjects": 8
+  },
+  "domains": [
+    "Computer and Data Fundamentals",
+    "Mathematics and Statistics",
+    "Microsoft Excel",
+    "SQL and PostgreSQL",
+    "Python Programming",
+    "NumPy and Pandas",
+    "Data Cleaning and EDA",
+    "Data Visualisation",
+    "Power BI and Business Intelligence",
+    "Business Analytics",
+    "Professional Data Analyst Practices"
+  ],
+  "modules": [
+    {
+      "id": "MOD-01",
+      "number": 1,
+      "title": "Computer, Data & File Fundamentals",
+      "domain": "Computer and Data Fundamentals",
+      "provenance": "SUPPLEMENTAL + SCREENSHOT",
+      "prerequisites": [],
+      "nextModule": "MOD-02",
+      "contentStatus": "ready",
+      "objectives": [
+        "Understand what data is and how it differs from information, analysis, and decisions.",
+        "Distinguish structured, semi-structured, and unstructured data.",
+        "Recognize common data and analytics file formats (XLSX, CSV, TXT, JSON, PDF, SQL, PY, JPG, PNG, MP4).",
+        "Prevent silent data corruption (leading zeros, date formats) when opening CSVs in Excel."
+      ],
+      "topics": ["Meaning of data", "Data vs Information vs Analysis vs Decision", "Structured, semi-structured & unstructured data", "File formats (XLSX, CSV, TXT, JSON, PDF, SQL, PY, JPG, PNG, MP4)", "Business sales-register example"],
+      "lessons": [
+        {
+          "id": "L1.1",
+          "title": "Data, Information, Analysis & Decision",
+          "body": "Data consists of raw, unprocessed facts (e.g., Invoice #1042, Product: Keyboard, Qty: 3, Amount: 1500). Information is data organized with context (e.g., Total Keyboard sales in March = 45,000). Analysis is the systematic examination of information to find patterns or root causes (e.g., Keyboard sales grew 18% MoM after a bundle discount). A Decision is the business action taken based on analysis (e.g., Extend the bundle discount to Q2)."
+        },
+        {
+          "id": "L1.2",
+          "title": "Structured, Semi-Structured & Unstructured Data",
+          "body": "Structured data fits neatly into rows and columns (e.g., Excel tables, SQL databases). Semi-structured data has tags or key-value pairs without a rigid table schema (e.g., JSON, XML). Unstructured data has no predefined data model (e.g., PDFs, images JPG/PNG, videos MP4, emails)."
+        },
+        {
+          "id": "L1.3",
+          "title": "Common File Formats in Data Analytics",
+          "body": "XLSX (Excel workbook with formatting/formulas), CSV (plain-text comma-separated values), TXT (raw text), JSON (API/web data), PDF (reports/invoices), SQL (database query scripts), PY (Python scripts), JPG/PNG (images/screenshots), MP4 (video)."
+        },
+        {
+          "id": "L1.4",
+          "title": "Business Sales-Register Example",
+          "body": "Consider a daily sales register: Invoice 101 (Mouse, Qty 2, Unit Price 500 -> Amount 1,000); Invoice 102 (Keyboard, Qty 1, Unit Price 1,500 -> Amount 1,500); Invoice 103 (Mouse, Qty 3, Unit Price 500 -> Amount 1,500). Total Sales = 1,000 + 1,500 + 1,500 = 4,000. Total Quantity = 2 + 1 + 3 = 6 units."
+        }
+      ],
+      "exercises": [
+        "Open a sample CSV in Notepad vs. Excel and observe how delimiters and leading zeros behave.",
+        "Classify 5 files from your daily work into Structured, Semi-Structured, or Unstructured."
+      ],
+      "quiz": [
+        { "q": "Which of the following is raw, unprocessed fact?", "options": ["Information", "Data", "Decision", "Dashboard"], "answer": 1 },
+        { "q": "JSON is an example of which data type?", "options": ["Structured", "Semi-structured", "Unstructured", "Binary"], "answer": 1 },
+        { "q": "Which file format stores raw comma-separated values without formatting?", "options": ["XLSX", "PDF", "CSV", "PNG"], "answer": 2 },
+        { "q": "In a sales register with amounts 1000, 1500, and 1500, what is Total Sales?", "options": ["3000", "4000", "2500", "1500"], "answer": 1 },
+        { "q": "Why should you be careful double-clicking a CSV directly in Excel?", "options": ["It deletes the file", "It can strip leading zeros and alter dates", "It converts it to PDF", "It encrypts the file"], "answer": 1 }
+      ],
+      "assignment": "Import a messy CSV containing leading-zero IDs and dates into Excel cleanly without losing leading zeros.",
+      "completionCriteria": "Pass the 5-question knowledge check (>= 80%) and complete the CSV import exercise."
+    },
+    { "id": "MOD-02", "number": 2, "title": "Business Arithmetic & Descriptive Statistics", "domain": "Mathematics and Statistics", "provenance": "SCREENSHOT + SUPPLEMENTAL", "prerequisites": ["MOD-01"], "nextModule": "MOD-03", "contentStatus": "content-pending", "objectives": ["Compute percentages, MoM/YoY growth, and weighted averages.", "Interpret Mean, Median, Mode, Variance, Standard Deviation, and Percentiles."], "topics": ["Percentages & ratios", "Mean, Median, Mode", "Variance & Standard Deviation", "Percentiles & Quartiles"], "assignment": "Summarize a 50-row sales dataset with central tendency and spread metrics.", "completionCriteria": "Compute and interpret Mean vs. Median and Std Dev accurately." },
+    { "id": "MOD-03", "number": 3, "title": "Excel Foundations, Cleaning & Formulas", "domain": "Microsoft Excel", "provenance": "SCREENSHOT", "prerequisites": ["MOD-01", "MOD-02"], "nextModule": "MOD-04", "contentStatus": "content-pending", "objectives": ["Clean messy sheets using Text, Date, and Logical functions."], "topics": ["Shortcuts", "Tables", "TRIM, LEFT, RIGHT, MID, LEN, CONCAT", "IF, IFS, AND, OR", "Conditional formatting & Data validation"], "assignment": "Clean a 200-row messy customer/vendor sheet with zero formula errors.", "completionCriteria": "Zero #VALUE! or #REF! errors." },
+    { "id": "MOD-04", "number": 4, "title": "Advanced Excel — Lookups, PivotTables, Power Query & Dashboards", "domain": "Microsoft Excel", "provenance": "SCREENSHOT", "prerequisites": ["MOD-03"], "nextModule": "MOD-05", "contentStatus": "content-pending", "objectives": ["Merge tables with XLOOKUP/INDEX-MATCH and build interactive PivotTable dashboards."], "topics": ["SUMIFS, COUNTIFS", "VLOOKUP, XLOOKUP, INDEX+MATCH", "PivotTables & PivotCharts", "Power Query", "Dashboards"], "assignment": "Build a 1-page interactive Sales/Inventory Excel Dashboard.", "completionCriteria": "Dashboard updates cleanly when new rows are added." },
+    { "id": "MOD-05", "number": 5, "title": "SQL & Relational Database Fundamentals", "domain": "SQL and PostgreSQL", "provenance": "SCREENSHOT + SUPPLEMENTAL", "prerequisites": ["MOD-01"], "nextModule": "MOD-06", "contentStatus": "content-pending", "objectives": ["Understand Primary/Foreign keys and write SELECT, WHERE, ORDER BY queries."], "topics": ["Tables & Keys", "SELECT, DISTINCT, WHERE", "ORDER BY, LIMIT, Aliases", "NULL handling"], "assignment": "Solve 10 retrieval queries on a sample retail database.", "completionCriteria": "Write clean SELECT-WHERE-ORDER BY queries from scratch." },
+    { "id": "MOD-06", "number": 6, "title": "SQL Aggregations & Joins", "domain": "SQL and PostgreSQL", "provenance": "SCREENSHOT", "prerequisites": ["MOD-05"], "nextModule": "MOD-07", "contentStatus": "content-pending", "objectives": ["Summarize groups with GROUP BY/HAVING and combine tables with JOINs."], "topics": ["SUM, AVG, COUNT, MIN, MAX", "GROUP BY & HAVING", "INNER, LEFT, RIGHT, FULL, SELF JOIN", "UNION"], "assignment": "Solve 25–30 SQL grouping and multi-table join questions.", "completionCriteria": "Verify row counts and explain join outputs." },
+    { "id": "MOD-07", "number": 7, "title": "Advanced SQL — CTEs, Subqueries, Window Functions & Optimization", "domain": "SQL and PostgreSQL", "provenance": "SCREENSHOT + VIDEO + SUPPLEMENTAL", "prerequisites": ["MOD-06"], "nextModule": "MOD-08", "contentStatus": "content-pending", "objectives": ["Solve top-N, MoM growth, and retention problems using CTEs and Window Functions."], "topics": ["CASE WHEN", "Subqueries & CTEs", "ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD", "Views & Indexes"], "assignment": "Solve 5 interview-level SQL case problems.", "completionCriteria": "Write CTE + Window Function queries without syntax errors." },
+    { "id": "MOD-08", "number": 8, "title": "Python Programming Fundamentals", "domain": "Python Programming", "provenance": "SCREENSHOT + VIDEO + SUPPLEMENTAL", "prerequisites": ["MOD-01"], "nextModule": "MOD-09", "contentStatus": "content-pending", "objectives": ["Write Python scripts using variables, loops, functions, dicts, and JSON/APIs."], "topics": ["Variables & Data types", "Loops & Conditions", "Functions", "Lists, Tuples, Dicts, Sets", "try/except & JSON/APIs"], "assignment": "Build a Python script that reads a CSV and writes summary stats.", "completionCriteria": "Write functions, loops, and dictionary operations confidently." },
+    { "id": "MOD-09", "number": 9, "title": "NumPy & Pandas for Data Manipulation", "domain": "NumPy and Pandas", "provenance": "SCREENSHOT + VIDEO + SUPPLEMENTAL", "prerequisites": ["MOD-08"], "nextModule": "MOD-10", "contentStatus": "content-pending", "objectives": ["Load, clean, transform, group, and merge DataFrames in Pandas."], "topics": ["NumPy arrays", "DataFrames & loc/iloc", "Missing values & Duplicates", "groupby, merge, apply", "DateTime"], "assignment": "Complete an end-to-end Pandas data cleaning & aggregation notebook.", "completionCriteria": "Manipulate DataFrames without manual Excel edits." },
+    { "id": "MOD-10", "number": 10, "title": "Data Cleaning & Exploratory Data Analysis (EDA)", "domain": "Data Cleaning and EDA", "provenance": "SCREENSHOT + VIDEO + SUPPLEMENTAL", "prerequisites": ["MOD-02", "MOD-09"], "nextModule": "MOD-11", "contentStatus": "content-pending", "objectives": ["Audit data quality, detect outliers, and uncover patterns systematically."], "topics": ["Data quality dimensions", "Outliers (IQR, Z-score)", "Univariate/Bivariate EDA", "Correlation vs Causation"], "assignment": "Deliver a documented EDA notebook with 5+ data-backed observations.", "completionCriteria": "Follows a repeatable EDA checklist." },
+    { "id": "MOD-11", "number": 11, "title": "Data Visualisation & Storytelling", "domain": "Data Visualisation", "provenance": "SCREENSHOT + VIDEO + SUPPLEMENTAL", "prerequisites": ["MOD-02", "MOD-10"], "nextModule": "MOD-12", "contentStatus": "content-pending", "objectives": ["Select the right chart and design clear, honest executive visuals."], "topics": ["Bar, Line, Histogram, Box, Scatter", "Matplotlib & Seaborn", "Visual hierarchy & dead space", "Avoiding misleading charts"], "assignment": "Redesign a cluttered/misleading chart into an executive-ready visual.", "completionCriteria": "Every chart has a clear title, labeled axes, and takeaway." },
+    { "id": "MOD-12", "number": 12, "title": "Power BI, Data Modeling & DAX", "domain": "Power BI and Business Intelligence", "provenance": "SCREENSHOT + VIDEO + SUPPLEMENTAL", "prerequisites": ["MOD-04", "MOD-06", "MOD-11"], "nextModule": "MOD-13", "contentStatus": "content-pending", "objectives": ["Build Star Schema models, write DAX measures, and design interactive dashboards."], "topics": ["Power Query", "Star Schema & Relationships", "Measures vs Calculated Columns", "CALCULATE & Filter Context", "Slicers & Drill-through"], "assignment": "Build and present a working Power BI .pbix dashboard.", "completionCriteria": "Clean 1-to-many relationships and dynamic DAX measures." },
+    { "id": "MOD-13", "number": 13, "title": "Probability, Hypothesis Testing & Business Analytics", "domain": "Business Analytics", "provenance": "SCREENSHOT + VIDEO + SUPPLEMENTAL", "prerequisites": ["MOD-02", "MOD-10"], "nextModule": "MOD-14", "contentStatus": "content-pending", "objectives": ["Apply A/B testing, p-values, and domain KPIs to drive business decisions."], "topics": ["Probability & Confidence Intervals", "Hypothesis Testing & A/B Testing", "Sales, Inventory, Procurement & Loan TAT KPIs", "Variance & Root-Cause Analysis"], "assignment": "Complete a business case study with KPIs and recommendations.", "completionCriteria": "Translate statistical outputs into plain-English recommendations." },
+    { "id": "MOD-14", "number": 14, "title": "Professional Practice, Git/GitHub & Portfolio", "domain": "Professional Data Analyst Practices", "provenance": "SCREENSHOT + VIDEO + SUPPLEMENTAL", "prerequisites": ["MOD-01", "MOD-02", "MOD-03", "MOD-04", "MOD-05", "MOD-06", "MOD-07", "MOD-08", "MOD-09", "MOD-10", "MOD-11", "MOD-12", "MOD-13"], "nextModule": null, "contentStatus": "content-pending", "objectives": ["Package projects on GitHub, handle PII ethically, and communicate with stakeholders."], "topics": ["Stakeholder communication", "Data ethics & PII", "Git & GitHub", "Portfolio & Volunteer Sites", "AI/LangChain awareness"], "assignment": "Publish 3 documented projects to GitHub.", "completionCriteria": "Portfolio ready for Data Analyst applications." }
+  ],
+  "projects": [
+    { "id": "PRJ-01", "title": "Sales Performance Analysis", "level": "Beginner", "tools": ["Excel"], "status": "Planned", "problem": "Management needs a monthly view of revenue, discount impact, and regional sales.", "deliverables": ["Cleaned .xlsx workbook", "1-page dashboard", "GitHub README"], "modules": ["MOD-03", "MOD-04"] },
+    { "id": "PRJ-02", "title": "Financial Transaction Analysis", "level": "Beginner–Intermediate", "tools": ["Excel", "SQL"], "status": "Planned", "problem": "Reconcile ledger transactions and track expense categories against budget.", "deliverables": ["SQL variance scripts", "Budget vs Actual summary", "GitHub README"], "modules": ["MOD-05", "MOD-06"] },
+    { "id": "PRJ-03", "title": "Loan Operations & TAT Analysis", "level": "Intermediate", "tools": ["SQL", "Excel / Power BI"], "status": "Planned", "problem": "Customers complain about slow loan approvals despite a normal average TAT.", "deliverables": ["SQL stage-bottleneck queries", "SLA dashboard", "GitHub README"], "modules": ["MOD-07", "MOD-13"] },
+    { "id": "PRJ-04", "title": "Inventory & Stock Movement Analysis", "level": "Intermediate", "tools": ["Python (Pandas)", "Power BI"], "status": "Planned", "problem": "Balance stock-out risk on fast-moving SKUs against high holding costs.", "deliverables": ["ABC Pareto notebook", "Stock-out risk Power BI report", "GitHub README"], "modules": ["MOD-09", "MOD-12"] },
+    { "id": "PRJ-05", "title": "Procurement & Vendor Performance", "level": "Intermediate–Advanced", "tools": ["SQL", "Power BI"], "status": "Planned", "problem": "Evaluate vendor OTIF %, price variance, and lead-time consistency.", "deliverables": ["SQL CTE pipeline", "Vendor Scorecard", "GitHub README"], "modules": ["MOD-07", "MOD-12"] },
+    { "id": "PRJ-06", "title": "Employee Operations & Productivity", "level": "Intermediate", "tools": ["Python (Pandas, Matplotlib/Seaborn)"], "status": "Planned", "problem": "Understand workload distribution, overtime trends, and error rates.", "deliverables": ["EDA Notebook", "Insights summary", "GitHub README"], "modules": ["MOD-10", "MOD-11"] },
+    { "id": "PRJ-07", "title": "Executive Business KPI Dashboard", "level": "Advanced", "tools": ["Power BI (Star Schema, DAX)"], "status": "Planned", "problem": "Consolidate Sales, Inventory, and Finance KPIs into one self-service report.", "deliverables": ["3-page .pbix report", "Screenshots", "GitHub README"], "modules": ["MOD-12", "MOD-13"] },
+    { "id": "PRJ-08", "title": "End-to-End Data Analytics Capstone", "level": "Industry-Ready", "tools": ["SQL", "Python", "Power BI", "GitHub"], "status": "Planned", "problem": "Full-lifecycle business case from raw CSVs to executive recommendations.", "deliverables": ["SQL + Python + Power BI repo", "3-minute walkthrough"], "modules": ["MOD-14"] }
+  ],
+  "interviewQuestions": [
+    { "id": "IQ-01", "level": "Level 1 — Fundamental", "subject": "Data Fundamentals", "module": "MOD-01", "type": "Conceptual", "q": "What is the difference between a CSV file and an Excel (.xlsx) file?", "a": "CSV is plain-text comma-separated values only; XLSX supports multiple sheets, formatting, formulas, and charts." },
+    { "id": "IQ-02", "level": "Level 1 — Fundamental", "subject": "Statistics", "module": "MOD-02", "type": "Conceptual", "q": "When should you use Median instead of Mean?", "a": "Use Median when data is skewed or has extreme outliers, because Mean is pulled toward extremes." },
+    { "id": "IQ-03", "level": "Level 1 — Fundamental", "subject": "SQL", "module": "MOD-05", "type": "Technical", "q": "What is the difference between WHERE and ORDER BY in SQL?", "a": "WHERE filters rows before SELECT; ORDER BY sorts the final output." },
+    { "id": "IQ-04", "level": "Level 2 — Intermediate", "subject": "Excel", "module": "MOD-04", "type": "Technical", "q": "What is the difference between VLOOKUP, XLOOKUP, and INDEX + MATCH?", "a": "VLOOKUP only searches left-to-right and breaks on column inserts; XLOOKUP and INDEX+MATCH work in any direction and are resilient." },
+    { "id": "IQ-05", "level": "Level 2 — Intermediate", "subject": "SQL", "module": "MOD-06", "type": "Technical", "q": "Explain INNER JOIN vs LEFT JOIN.", "a": "INNER JOIN returns only matching rows; LEFT JOIN returns all left-table rows plus matching right-table rows (NULL if unmatched)." },
+    { "id": "IQ-06", "level": "Level 2 — Intermediate", "subject": "SQL", "module": "MOD-07", "type": "Technical", "q": "Explain ROW_NUMBER(), RANK(), and DENSE_RANK().", "a": "ROW_NUMBER gives unique 1,2,3,4; RANK skips on ties (1,2,2,4); DENSE_RANK has no gaps (1,2,2,3)." },
+    { "id": "IQ-07", "level": "Level 2 — Intermediate", "subject": "Power BI", "module": "MOD-12", "type": "Technical", "q": "Difference between a Calculated Column and a Measure?", "a": "Calculated Columns are computed row-by-row at refresh and stored in memory; Measures are computed dynamically at query time." },
+    { "id": "IQ-08", "level": "Level 3 — Advanced", "subject": "Power BI", "module": "MOD-12", "type": "Technical", "q": "How does CALCULATE() work in DAX?", "a": "CALCULATE evaluates an expression in a modified filter context (adding, overwriting, or removing filters)." },
+    { "id": "IQ-09", "level": "Level 3 — Advanced", "subject": "Statistics", "module": "MOD-13", "type": "Conceptual", "q": "Explain a p-value to a non-technical manager.", "a": "It measures how likely we are to see our observed result by random chance if there were actually no real difference." },
+    { "id": "IQ-10", "level": "Level 4 — Scenario", "subject": "Business Analytics", "module": "MOD-13", "type": "Scenario", "q": "Revenue is up 15% YoY, but Profit is down 5%. How do you investigate?", "a": "Decompose Profit = Revenue - Costs; check discounting, product mix shift toward lower-margin items, or COGS spikes." },
+    { "id": "IQ-11", "level": "Level 4 — Scenario", "subject": "Business Analytics", "module": "MOD-13", "type": "Scenario", "q": "Average Loan TAT looks normal (4 days), but customers complain. Why?", "a": "Mean hides tail delays; check Median, 90th percentile TAT, and stage-wise bottlenecks." },
+    { "id": "IQ-12", "level": "Level 5 — Communication", "subject": "Professional Practice", "module": "MOD-14", "type": "Behavioral", "q": "How do you approach an unfamiliar dataset?", "a": "Clarify business question -> inspect shape/types -> check nulls/duplicates/outliers -> run EDA -> validate with domain logic." }
+  ]
+}
