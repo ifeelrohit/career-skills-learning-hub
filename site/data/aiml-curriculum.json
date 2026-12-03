@@ -1,0 +1,556 @@
+{
+  "modules": [
+    {
+      "id": "AI-01",
+      "number": 1,
+      "title": "Computer Science & Python Engineering Foundations",
+      "domain": "AI",
+      "prerequisites": [],
+      "contentStatus": "ready",
+      "objectives": [
+        "Computer Science & Python Engineering Foundations"
+      ],
+      "lessons": [
+        {
+          "id": "AI-01.1",
+          "title": "Core Lesson",
+          "body": "# AI-01 \u2014 Detailed Lessons\n\n1. **Virtual Environments:** `python -m venv .venv` isolates project dependencies.\n2. **Functions & Types:** Use type hints (`def add(a: int, b: int) -> int:`) and `try/except`.\n3. **Debugging:** Read tracebacks bottom-up; never hardcode secrets (use `os.environ.get()`).\n"
+        }
+      ],
+      "assignment": "# AI-01 \u2014 Exercises & Assignment\n\nGuided: Create a venv, write a CSV-reading function with `try/except`, and unit-test it with `pytest`.\nIndependent: Build a CLI script that summarizes numeric columns from a local CSV.\n",
+      "knowledgeCheckText": "# AI-01 \u2014 Knowledge Check\n\n1. Explain the core concept of Computer Science & Python Engineering Foundations in your own words.\n2. Identify one common mistake or failure mode and how to prevent it.\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "AI-02",
+      "number": 2,
+      "title": "Git, GitHub & Software Engineering Practices",
+      "domain": "AI",
+      "prerequisites": [
+        "AI-01"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Git, GitHub & Software Engineering Practices"
+      ],
+      "lessons": [
+        {
+          "id": "AI-02.1",
+          "title": "Core Lesson",
+          "body": "# AI-02 \u2014 Detailed Lessons\n\n1. **Git Workflow:** `git checkout -b feat/x`, `git add`, `git commit`, never commit `.env` or large datasets.\n2. **DSA for ML:** Dictionaries (`O(1)` lookup) for vocabularies; lists/arrays for sequences.\n"
+        }
+      ],
+      "assignment": "# AI-02 \u2014 Exercises & Assignment\n\nGuided: Initialize a repo, add `.gitignore`, and make 2 clean commits.\nIndependent: Implement a word-frequency counter using a Python dict.\n",
+      "knowledgeCheckText": "# AI-02 \u2014 Knowledge Check\n\n1. Explain the core concept of Git, GitHub & Software Engineering Practices in your own words.\n2. Identify one common mistake or failure mode and how to prevent it.\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "AI-03",
+      "number": 3,
+      "title": "Mathematics for Machine Learning",
+      "domain": "AI",
+      "prerequisites": [
+        "AI-02"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Mathematics for Machine Learning"
+      ],
+      "lessons": [
+        {
+          "id": "AI-03.1",
+          "title": "Core Lesson",
+          "body": "# AI-03 \u2014 Detailed Lessons\n\n1. **Dot Product:** `a . b = sum(a_i * b_i)`. Example: `[2, 3] . [4, 1] = 2*4 + 3*1 = 11`.\n2. **Gradient:** Slope of loss `L(w) = (w - 3)^2` is `dL/dw = 2(w - 3)`. Gradient descent updates `w = w - lr * grad`.\n"
+        }
+      ],
+      "assignment": "# AI-03 \u2014 Exercises & Assignment\n\nGuided: Compute dot products and 3 steps of gradient descent by hand and in NumPy.\nIndependent: Implement gradient descent for `f(x) = x^2 - 4x + 4`.\n",
+      "knowledgeCheckText": "# AI-03 \u2014 Knowledge Check\n\n1. Explain the core concept of Mathematics for Machine Learning in your own words.\n2. Identify one common mistake or failure mode and how to prevent it.\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "AI-04",
+      "number": 4,
+      "title": "Probability & Statistics for ML",
+      "domain": "AI",
+      "prerequisites": [
+        "AI-03"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Probability & Statistics for ML"
+      ],
+      "lessons": [
+        {
+          "id": "AI-04.1",
+          "title": "Core Lesson",
+          "body": "# AI-04 \u2014 Detailed Lessons\n\n1. **Bayes' Theorem:** `P(A|B) = P(B|A)P(A) / P(B)`.\n2. **Normal Distribution:** 68-95-99.7 rule for standard deviations.\n"
+        }
+      ],
+      "assignment": "# AI-04 \u2014 Exercises & Assignment\n\nGuided: Calculate posterior probability for a spam filter example.\nIndependent: Simulate 1,000 coin flips in NumPy and plot/print mean and std dev.\n",
+      "knowledgeCheckText": "# AI-04 \u2014 Knowledge Check\n\n1. Explain the core concept of Probability & Statistics for ML in your own words.\n2. Identify one common mistake or failure mode and how to prevent it.\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "AI-05",
+      "number": 5,
+      "title": "Data Engineering, SQL & Feature Preparation",
+      "domain": "AI",
+      "prerequisites": [
+        "AI-04"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Data Engineering, SQL & Feature Preparation"
+      ],
+      "lessons": [
+        {
+          "id": "AI-05.1",
+          "title": "Core Lesson",
+          "body": "# AI-05 \u2014 Detailed Lessons\n\n1. **Leakage Prevention:** Always `fit` scalers/imputers on **training data only**, then `transform` test data.\n2. **Encoding:** One-hot encoding for nominal categories; `StandardScaler` for numeric features.\n"
+        }
+      ],
+      "assignment": "# AI-05 \u2014 Exercises & Assignment\n\nGuided: Split a 100-row dataset, impute missing values, and scale features.\nIndependent: Write a Scikit-learn `Pipeline` with `ColumnTransformer`.\n",
+      "knowledgeCheckText": "# AI-05 \u2014 Knowledge Check\n\n1. Explain the core concept of Data Engineering, SQL & Feature Preparation in your own words.\n2. Identify one common mistake or failure mode and how to prevent it.\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "AI-06",
+      "number": 6,
+      "title": "Classical Machine Learning \u2014 Supervised",
+      "domain": "AI",
+      "prerequisites": [
+        "AI-05"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Classical Machine Learning \u2014 Supervised"
+      ],
+      "lessons": [
+        {
+          "id": "AI-06.1",
+          "title": "Core Lesson",
+          "body": "# AI-06 \u2014 Detailed Lessons\n\n1. **Bias-Variance Tradeoff:** Underfitting (high bias) vs. Overfitting (high variance).\n2. **CPU Practice:** Scikit-learn runs fast on tabular datasets (<100k rows) on a 16 GB laptop.\n"
+        }
+      ],
+      "assignment": "# AI-06 \u2014 Exercises & Assignment\n\nGuided: Train `LogisticRegression` and `RandomForestClassifier` on the Iris/Breast Cancer dataset.\nIndependent: Build a churn classifier on a synthetic CSV.\n",
+      "knowledgeCheckText": "# AI-06 \u2014 Knowledge Check\n\n1. Explain the core concept of Classical Machine Learning \u2014 Supervised in your own words.\n2. Identify one common mistake or failure mode and how to prevent it.\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "AI-07",
+      "number": 7,
+      "title": "Unsupervised Learning & Recommendation Systems",
+      "domain": "AI",
+      "prerequisites": [
+        "AI-06"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Unsupervised Learning & Recommendation Systems"
+      ],
+      "lessons": [
+        {
+          "id": "AI-07.1",
+          "title": "Core Lesson",
+          "body": "# AI-07 \u2014 Detailed Lessons\n\n1. **K-Means:** Minimizes within-cluster sum of squares; choose `k` via Elbow/Silhouette.\n2. **Cosine Similarity:** Measures angle between vectors (`1` = identical direction).\n"
+        }
+      ],
+      "assignment": "# AI-07 \u2014 Exercises & Assignment\n\nGuided: Cluster customer spend data with `KMeans`.\nIndependent: Build a simple item-similarity recommender using cosine similarity.\n",
+      "knowledgeCheckText": "# AI-07 \u2014 Knowledge Check\n\n1. Explain the core concept of Unsupervised Learning & Recommendation Systems in your own words.\n2. Identify one common mistake or failure mode and how to prevent it.\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "AI-08",
+      "number": 8,
+      "title": "Model Evaluation, Validation & Explainability",
+      "domain": "AI",
+      "prerequisites": [
+        "AI-07"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Model Evaluation, Validation & Explainability"
+      ],
+      "lessons": [
+        {
+          "id": "AI-08.1",
+          "title": "Core Lesson",
+          "body": "# AI-08 \u2014 Detailed Lessons\n\n1. **Why Accuracy Fails:** On 99% non-fraud data, predicting 'not fraud' gives 99% accuracy but 0% recall.\n2. **Cross-Validation:** `k`-fold CV estimates generalization.\n"
+        }
+      ],
+      "assignment": "# AI-08 \u2014 Exercises & Assignment\n\nGuided: Compute confusion matrix, F1, and ROC-AUC on an imbalanced dataset.\nIndependent: Tune a classifier threshold to maximize F1.\n",
+      "knowledgeCheckText": "# AI-08 \u2014 Knowledge Check\n\n1. Explain the core concept of Model Evaluation, Validation & Explainability in your own words.\n2. Identify one common mistake or failure mode and how to prevent it.\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "AI-09",
+      "number": 9,
+      "title": "Deep Learning with PyTorch",
+      "domain": "AI",
+      "prerequisites": [
+        "AI-08"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Deep Learning with PyTorch"
+      ],
+      "lessons": [
+        {
+          "id": "AI-09.1",
+          "title": "Core Lesson",
+          "body": "# AI-09 \u2014 Detailed Lessons\n\n1. **Training Loop:** Forward pass \u2192 Compute loss \u2192 `optimizer.zero_grad()` \u2192 `loss.backward()` \u2192 `optimizer.step()`.\n2. **Hardware Note:** Small MLPs train in seconds on CPU; GPU is only needed for large CNNs/Transformers.\n"
+        }
+      ],
+      "assignment": "# AI-09 \u2014 Exercises & Assignment\n\nGuided: Train a 2-layer PyTorch MLP on synthetic 2D classification data.\nIndependent: Add `Dropout` and compare train vs. validation loss.\n",
+      "knowledgeCheckText": "# AI-09 \u2014 Knowledge Check\n\n1. Explain the core concept of Deep Learning with PyTorch in your own words.\n2. Identify one common mistake or failure mode and how to prevent it.\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "AI-10",
+      "number": 10,
+      "title": "NLP & Transformer Architecture",
+      "domain": "AI",
+      "prerequisites": [
+        "AI-09"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "NLP & Transformer Architecture"
+      ],
+      "lessons": [
+        {
+          "id": "AI-10.1",
+          "title": "Core Lesson",
+          "body": "# AI-10 \u2014 Detailed Lessons\n\n1. **Tokenization:** Subword tokens (BPE) map text to integer IDs.\n2. **Self-Attention:** `softmax(QK^T / sqrt(d_k))V` lets tokens weigh context.\n"
+        }
+      ],
+      "assignment": "# AI-10 \u2014 Exercises & Assignment\n\nGuided: Tokenize sentences and inspect token IDs.\nIndependent: Compute TF-IDF + Logistic Regression baseline vs. pretrained embeddings (CPU).\n",
+      "knowledgeCheckText": "# AI-10 \u2014 Knowledge Check\n\n1. Explain the core concept of NLP & Transformer Architecture in your own words.\n2. Identify one common mistake or failure mode and how to prevent it.\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "AI-11",
+      "number": 11,
+      "title": "LLMs & Generative AI Engineering",
+      "domain": "AI",
+      "prerequisites": [
+        "AI-10"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "LLMs & Generative AI Engineering"
+      ],
+      "lessons": [
+        {
+          "id": "AI-11.1",
+          "title": "Core Lesson",
+          "body": "# AI-11 \u2014 Detailed Lessons\n\n1. **Inference Controls:** `temperature` (creativity vs. determinism), `max_tokens`.\n2. **Fine-Tuning vs. Prompting:** Use prompting/RAG first; fine-tune only for style/format or specialized domains (requires GPU).\n"
+        }
+      ],
+      "assignment": "# AI-11 \u2014 Exercises & Assignment\n\nGuided: Write a JSON-schema validator for LLM outputs.\nIndependent: Design a structured extraction prompt with Pydantic validation.\n",
+      "knowledgeCheckText": "# AI-11 \u2014 Knowledge Check\n\n1. Explain the core concept of LLMs & Generative AI Engineering in your own words.\n2. Identify one common mistake or failure mode and how to prevent it.\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "AI-12",
+      "number": 12,
+      "title": "Retrieval-Augmented Generation (RAG) & Vector Search",
+      "domain": "AI",
+      "prerequisites": [
+        "AI-11"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Retrieval-Augmented Generation (RAG) & Vector Search"
+      ],
+      "lessons": [
+        {
+          "id": "AI-12.1",
+          "title": "Core Lesson",
+          "body": "# AI-12 \u2014 Detailed Lessons\n\n1. **RAG Pipeline:** Document \u2192 Chunk (with overlap) \u2192 Embed \u2192 Vector Store (FAISS/Chroma) \u2192 Retrieve Top-K \u2192 Grounded Answer + Citations.\n"
+        }
+      ],
+      "assignment": "# AI-12 \u2014 Exercises & Assignment\n\nGuided: Chunk a Markdown doc and run cosine similarity search in Python.\nIndependent: Build a local Q&A script that cites source filenames.\n",
+      "knowledgeCheckText": "# AI-12 \u2014 Knowledge Check\n\n1. Explain the core concept of Retrieval-Augmented Generation (RAG) & Vector Search in your own words.\n2. Identify one common mistake or failure mode and how to prevent it.\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "AI-13",
+      "number": 13,
+      "title": "AI Agents & Tool Orchestration",
+      "domain": "AI",
+      "prerequisites": [
+        "AI-12"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "AI Agents & Tool Orchestration"
+      ],
+      "lessons": [
+        {
+          "id": "AI-13.1",
+          "title": "Core Lesson",
+          "body": "# AI-13 \u2014 Detailed Lessons\n\n1. **Tool Calling:** Model outputs structured tool name + args; host code executes safely.\n2. **Guardrails:** Max step limits and confirmation before destructive actions.\n"
+        }
+      ],
+      "assignment": "# AI-13 \u2014 Exercises & Assignment\n\nGuided: Implement a 2-tool Python router (calculator + lookup).\nIndependent: Add max-iteration and input-validation safeguards.\n",
+      "knowledgeCheckText": "# AI-13 \u2014 Knowledge Check\n\n1. Explain the core concept of AI Agents & Tool Orchestration in your own words.\n2. Identify one common mistake or failure mode and how to prevent it.\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "AI-14",
+      "number": 14,
+      "title": "AI Application Engineering & REST APIs",
+      "domain": "AI",
+      "prerequisites": [
+        "AI-13"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "AI Application Engineering & REST APIs"
+      ],
+      "lessons": [
+        {
+          "id": "AI-14.1",
+          "title": "Core Lesson",
+          "body": "# AI-14 \u2014 Detailed Lessons\n\n1. **FastAPI:** `@app.post('/predict')` with Pydantic request/response models and `/health` endpoint.\n"
+        }
+      ],
+      "assignment": "# AI-14 \u2014 Exercises & Assignment\n\nGuided: Wrap a Scikit-learn `.pkl` model in FastAPI.\nIndependent: Add input validation and HTTP 422/500 error handling.\n",
+      "knowledgeCheckText": "# AI-14 \u2014 Knowledge Check\n\n1. Explain the core concept of AI Application Engineering & REST APIs in your own words.\n2. Identify one common mistake or failure mode and how to prevent it.\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "AI-15",
+      "number": 15,
+      "title": "Model Deployment, Docker & Cloud",
+      "domain": "AI",
+      "prerequisites": [
+        "AI-14"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Model Deployment, Docker & Cloud"
+      ],
+      "lessons": [
+        {
+          "id": "AI-15.1",
+          "title": "Core Lesson",
+          "body": "# AI-15 \u2014 Detailed Lessons\n\n1. **Dockerfile:** `FROM python:3.11-slim`, `COPY requirements.txt`, `RUN pip install`, `CMD uvicorn ...`.\n2. **Never bake `.env` or API keys into Docker images.**\n"
+        }
+      ],
+      "assignment": "# AI-15 \u2014 Exercises & Assignment\n\nGuided: Write a `Dockerfile` for the FastAPI app.\nIndependent: Document CPU/RAM resource limits and environment variables.\n",
+      "knowledgeCheckText": "# AI-15 \u2014 Knowledge Check\n\n1. Explain the core concept of Model Deployment, Docker & Cloud in your own words.\n2. Identify one common mistake or failure mode and how to prevent it.\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "AI-16",
+      "number": 16,
+      "title": "MLOps, Monitoring, AI Safety & Governance",
+      "domain": "AI",
+      "prerequisites": [
+        "AI-15"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "MLOps, Monitoring, AI Safety & Governance"
+      ],
+      "lessons": [
+        {
+          "id": "AI-16.1",
+          "title": "Core Lesson",
+          "body": "# AI-16 \u2014 Detailed Lessons\n\n1. **Drift:** Track input feature distributions and prediction latency.\n2. **AI Safety:** Treat retrieved/user text as untrusted; never execute raw LLM output.\n"
+        }
+      ],
+      "assignment": "# AI-16 \u2014 Exercises & Assignment\n\nGuided: Write an evaluation script testing 5 edge-case inputs.\nIndependent: Create a monitoring & rollback checklist.\n",
+      "knowledgeCheckText": "# AI-16 \u2014 Knowledge Check\n\n1. Explain the core concept of MLOps, Monitoring, AI Safety & Governance in your own words.\n2. Identify one common mistake or failure mode and how to prevent it.\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "AI-17",
+      "number": 17,
+      "title": "Production Capstone & Engineering Portfolio",
+      "domain": "AI",
+      "prerequisites": [
+        "AI-16"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Production Capstone & Engineering Portfolio"
+      ],
+      "lessons": [
+        {
+          "id": "AI-17.1",
+          "title": "Core Lesson",
+          "body": "# AI-17 \u2014 Detailed Lessons\n\n1. **Capstone Standard:** Clean repo, `README.md` with architecture diagram, automated tests, evaluation metrics, and zero hardcoded secrets.\n"
+        }
+      ],
+      "assignment": "# AI-17 \u2014 Exercises & Assignment\n\nGuided: Scope your capstone (e.g., Churn Predictor API or Citation-Backed RAG).\nIndependent: Complete, test, and document the full repository.\n",
+      "knowledgeCheckText": "# AI-17 \u2014 Knowledge Check\n\n1. Explain the core concept of Production Capstone & Engineering Portfolio in your own words.\n2. Identify one common mistake or failure mode and how to prevent it.\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    }
+  ],
+  "projects": [
+    {
+      "id": "AI-PRJ-01",
+      "title": "Predictive Analytics CLI",
+      "level": "Beginner",
+      "tools": [
+        "Python",
+        "pytest"
+      ],
+      "status": "Planned",
+      "problem": "Clean CSV and summarize features with tests.",
+      "deliverables": [
+        "Python CLI + tests"
+      ],
+      "modules": [
+        "AI-01",
+        "AI-05"
+      ]
+    },
+    {
+      "id": "AI-PRJ-02",
+      "title": "Customer Churn Prediction",
+      "level": "Intermediate",
+      "tools": [
+        "Scikit-learn"
+      ],
+      "status": "Planned",
+      "problem": "Train leakage-free churn classifier.",
+      "deliverables": [
+        "Notebook + ROC-AUC"
+      ],
+      "modules": [
+        "AI-06",
+        "AI-08"
+      ]
+    },
+    {
+      "id": "AI-PRJ-03",
+      "title": "Recommendation & Clustering Engine",
+      "level": "Intermediate",
+      "tools": [
+        "Scikit-learn",
+        "NumPy"
+      ],
+      "status": "Planned",
+      "problem": "Segment customers and recommend items.",
+      "deliverables": [
+        "Clustering + recommender"
+      ],
+      "modules": [
+        "AI-07"
+      ]
+    },
+    {
+      "id": "AI-PRJ-04",
+      "title": "NLP Classification App",
+      "level": "Intermediate",
+      "tools": [
+        "PyTorch",
+        "Scikit-learn"
+      ],
+      "status": "Planned",
+      "problem": "Compare TF-IDF vs small CPU MLP.",
+      "deliverables": [
+        "Comparison report"
+      ],
+      "modules": [
+        "AI-09",
+        "AI-10"
+      ]
+    },
+    {
+      "id": "AI-PRJ-05",
+      "title": "Document-Based RAG Assistant",
+      "level": "Advanced",
+      "tools": [
+        "FAISS",
+        "Embeddings"
+      ],
+      "status": "Planned",
+      "problem": "Answer questions with source citations.",
+      "deliverables": [
+        "RAG pipeline"
+      ],
+      "modules": [
+        "AI-11",
+        "AI-12"
+      ]
+    },
+    {
+      "id": "AI-PRJ-06",
+      "title": "LLM Evaluation Framework",
+      "level": "Advanced",
+      "tools": [
+        "Python",
+        "Pydantic"
+      ],
+      "status": "Planned",
+      "problem": "Test schema validity and grounding.",
+      "deliverables": [
+        "Eval harness"
+      ],
+      "modules": [
+        "AI-12",
+        "AI-13"
+      ]
+    },
+    {
+      "id": "AI-PRJ-07",
+      "title": "Deployed AI API (FastAPI + Docker)",
+      "level": "Advanced",
+      "tools": [
+        "FastAPI",
+        "Docker"
+      ],
+      "status": "Planned",
+      "problem": "Containerize /predict REST API.",
+      "deliverables": [
+        "Dockerfile + API"
+      ],
+      "modules": [
+        "AI-14",
+        "AI-15"
+      ]
+    },
+    {
+      "id": "AI-PRJ-08",
+      "title": "Production MLOps Capstone",
+      "level": "Capstone",
+      "tools": [
+        "FastAPI",
+        "Docker",
+        "Monitoring"
+      ],
+      "status": "Planned",
+      "problem": "End-to-end API with drift/latency logging.",
+      "deliverables": [
+        "Full GitHub repo"
+      ],
+      "modules": [
+        "AI-16",
+        "AI-17"
+      ]
+    }
+  ],
+  "interviewQuestions": [
+    {
+      "id": "AI-IQ-01",
+      "level": "Level 2 \u2014 Beginner Practical",
+      "subject": "ML Pipeline",
+      "module": "AI-05",
+      "q": "How do you prevent data leakage during preprocessing?",
+      "a": "Split train/test first, then fit scalers/imputers on X_train only."
+    },
+    {
+      "id": "AI-IQ-02",
+      "level": "Level 4 \u2014 Advanced",
+      "subject": "RAG",
+      "module": "AI-12",
+      "q": "How do you reduce hallucinations in RAG?",
+      "a": "Tune chunking, use hybrid search, enforce citation prompts, and run grounding evals."
+    }
+  ]
+}

@@ -1,0 +1,549 @@
+{
+  "modules": [
+    {
+      "id": "CY-01",
+      "number": 1,
+      "title": "Computer & Operating System Fundamentals",
+      "domain": "CY",
+      "prerequisites": [],
+      "contentStatus": "ready",
+      "objectives": [
+        "Computer & Operating System Fundamentals"
+      ],
+      "lessons": [
+        {
+          "id": "CY-01.1",
+          "title": "Core Lesson",
+          "body": "# CY-01 \u2014 Detailed Lessons\n\n1. **Processes & Services:** Every running program is a process with a PID and user context.\n2. **Permissions:** Least privilege prevents a compromised app from taking over the OS.\n"
+        }
+      ],
+      "assignment": "# CY-01 \u2014 Exercises & Authorized Lab\n\nGuided: Inspect running processes (`Get-Process` / `ps aux`) on your local machine.\nIndependent: Document 3 startup services and their security purpose.\n",
+      "knowledgeCheckText": "# CY-01 \u2014 Knowledge Check\n\n1. Explain the core security principle of Computer & Operating System Fundamentals.\n2. What is one common misconfiguration and how do you fix it?\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "CY-02",
+      "number": 2,
+      "title": "Networking & TCP/IP Fundamentals",
+      "domain": "CY",
+      "prerequisites": [
+        "CY-01"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Networking & TCP/IP Fundamentals"
+      ],
+      "lessons": [
+        {
+          "id": "CY-02.1",
+          "title": "Core Lesson",
+          "body": "# CY-02 \u2014 Detailed Lessons\n\n1. **TCP 3-Way Handshake:** SYN \u2192 SYN-ACK \u2192 ACK.\n2. **Key Ports:** 22 (SSH), 53 (DNS), 80 (HTTP), 443 (HTTPS), 3389 (RDP).\n"
+        }
+      ],
+      "assignment": "# CY-02 \u2014 Exercises & Authorized Lab\n\nGuided: Run `nslookup` and `netstat -ano` / `ss -tulnp` locally.\nIndependent: Map 5 local listening ports to their processes.\n",
+      "knowledgeCheckText": "# CY-02 \u2014 Knowledge Check\n\n1. Explain the core security principle of Networking & TCP/IP Fundamentals.\n2. What is one common misconfiguration and how do you fix it?\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "CY-03",
+      "number": 3,
+      "title": "Linux Administration",
+      "domain": "CY",
+      "prerequisites": [
+        "CY-02"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Linux Administration"
+      ],
+      "lessons": [
+        {
+          "id": "CY-03.1",
+          "title": "Core Lesson",
+          "body": "# CY-03 \u2014 Detailed Lessons\n\n1. **Permissions:** `r=4, w=2, x=1` (e.g., `chmod 600` = owner read/write only).\n2. **Logs:** `/var/log/auth.log` or `journalctl` tracks authentication events.\n"
+        }
+      ],
+      "assignment": "# CY-03 \u2014 Exercises & Authorized Lab\n\nGuided: In a local Linux VM, create a user and inspect `/var/log/auth.log`.\nIndependent: Write a bash one-liner to count failed SSH attempts in a sample log.\n",
+      "knowledgeCheckText": "# CY-03 \u2014 Knowledge Check\n\n1. Explain the core security principle of Linux Administration.\n2. What is one common misconfiguration and how do you fix it?\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "CY-04",
+      "number": 4,
+      "title": "Windows Administration & Active Directory",
+      "domain": "CY",
+      "prerequisites": [
+        "CY-03"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Windows Administration & Active Directory"
+      ],
+      "lessons": [
+        {
+          "id": "CY-04.1",
+          "title": "Core Lesson",
+          "body": "# CY-04 \u2014 Detailed Lessons\n\n1. **Event IDs:** `4624` (Successful Logon), `4625` (Failed Logon), `4688` (Process Creation).\n2. **Active Directory:** Centralizes identity, groups, and GPOs.\n"
+        }
+      ],
+      "assignment": "# CY-04 \u2014 Exercises & Authorized Lab\n\nGuided: Inspect Security/System logs in Event Viewer locally.\nIndependent: Query recent logon events using PowerShell `Get-WinEvent`.\n",
+      "knowledgeCheckText": "# CY-04 \u2014 Knowledge Check\n\n1. Explain the core security principle of Windows Administration & Active Directory.\n2. What is one common misconfiguration and how do you fix it?\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "CY-05",
+      "number": 5,
+      "title": "Python, PowerShell & Bash for Security",
+      "domain": "CY",
+      "prerequisites": [
+        "CY-04"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Python, PowerShell & Bash for Security"
+      ],
+      "lessons": [
+        {
+          "id": "CY-05.1",
+          "title": "Core Lesson",
+          "body": "# CY-05 \u2014 Detailed Lessons\n\n1. **Log Parsing:** Use Python `re` or `csv` to extract IPs and timestamps from synthetic logs.\n"
+        }
+      ],
+      "assignment": "# CY-05 \u2014 Exercises & Authorized Lab\n\nGuided: Parse a sample Apache/auth log in Python.\nIndependent: Flag IPs with >5 failed logins in a synthetic log file.\n",
+      "knowledgeCheckText": "# CY-05 \u2014 Knowledge Check\n\n1. Explain the core security principle of Python, PowerShell & Bash for Security.\n2. What is one common misconfiguration and how do you fix it?\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "CY-06",
+      "number": 6,
+      "title": "Cybersecurity Principles, Risk & Threat Modelling",
+      "domain": "CY",
+      "prerequisites": [
+        "CY-05"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Cybersecurity Principles, Risk & Threat Modelling"
+      ],
+      "lessons": [
+        {
+          "id": "CY-06.1",
+          "title": "Core Lesson",
+          "body": "# CY-06 \u2014 Detailed Lessons\n\n1. **CIA Triad:** Confidentiality, Integrity, Availability.\n2. **MITRE ATT&CK:** Maps adversary tactics and techniques for defenders.\n"
+        }
+      ],
+      "assignment": "# CY-06 \u2014 Exercises & Authorized Lab\n\nGuided: Threat-model a simple login form using STRIDE.\nIndependent: Map 3 sample alerts to MITRE ATT&CK tactics.\n",
+      "knowledgeCheckText": "# CY-06 \u2014 Knowledge Check\n\n1. Explain the core security principle of Cybersecurity Principles, Risk & Threat Modelling.\n2. What is one common misconfiguration and how do you fix it?\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "CY-07",
+      "number": 7,
+      "title": "Identity, Authentication & Cryptography",
+      "domain": "CY",
+      "prerequisites": [
+        "CY-06"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Identity, Authentication & Cryptography"
+      ],
+      "lessons": [
+        {
+          "id": "CY-07.1",
+          "title": "Core Lesson",
+          "body": "# CY-07 \u2014 Detailed Lessons\n\n1. **Hashing vs Encryption:** Hashing is one-way (integrity); encryption is reversible with a key (confidentiality).\n2. **TLS:** Encrypts data in transit and verifies server identity via certificates.\n"
+        }
+      ],
+      "assignment": "# CY-07 \u2014 Exercises & Authorized Lab\n\nGuided: Compute SHA-256 hashes of sample files locally.\nIndependent: Explain why passwords must be salted and hashed (bcrypt/Argon2).\n",
+      "knowledgeCheckText": "# CY-07 \u2014 Knowledge Check\n\n1. Explain the core security principle of Identity, Authentication & Cryptography.\n2. What is one common misconfiguration and how do you fix it?\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "CY-08",
+      "number": 8,
+      "title": "Network Security",
+      "domain": "CY",
+      "prerequisites": [
+        "CY-07"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Network Security"
+      ],
+      "lessons": [
+        {
+          "id": "CY-08.1",
+          "title": "Core Lesson",
+          "body": "# CY-08 \u2014 Detailed Lessons\n\n1. **Default Deny:** Allow only explicitly required ports/protocols.\n2. **Wireshark:** Inspect DNS/HTTP traffic in local sample PCAPs.\n"
+        }
+      ],
+      "assignment": "# CY-08 \u2014 Exercises & Authorized Lab\n\nGuided: Filter a sample PCAP for DNS queries in Wireshark.\nIndependent: Write 3 firewall allow/deny rules for a small office lab.\n",
+      "knowledgeCheckText": "# CY-08 \u2014 Knowledge Check\n\n1. Explain the core security principle of Network Security.\n2. What is one common misconfiguration and how do you fix it?\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "CY-09",
+      "number": 9,
+      "title": "Endpoint Security & System Hardening",
+      "domain": "CY",
+      "prerequisites": [
+        "CY-08"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Endpoint Security & System Hardening"
+      ],
+      "lessons": [
+        {
+          "id": "CY-09.1",
+          "title": "Core Lesson",
+          "body": "# CY-09 \u2014 Detailed Lessons\n\n1. **Hardening:** Reduce attack surface by removing unnecessary software and enforcing MFA.\n"
+        }
+      ],
+      "assignment": "# CY-09 \u2014 Exercises & Authorized Lab\n\nGuided: Audit local firewall and BitLocker/encryption status.\nIndependent: Create a 10-point Linux/Windows hardening checklist.\n",
+      "knowledgeCheckText": "# CY-09 \u2014 Knowledge Check\n\n1. Explain the core security principle of Endpoint Security & System Hardening.\n2. What is one common misconfiguration and how do you fix it?\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "CY-10",
+      "number": 10,
+      "title": "Logs, Telemetry & Monitoring",
+      "domain": "CY",
+      "prerequisites": [
+        "CY-09"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Logs, Telemetry & Monitoring"
+      ],
+      "lessons": [
+        {
+          "id": "CY-10.1",
+          "title": "Core Lesson",
+          "body": "# CY-10 \u2014 Detailed Lessons\n\n1. **Log Normalization:** Consistent timestamps (UTC), source IP, user, and action.\n"
+        }
+      ],
+      "assignment": "# CY-10 \u2014 Exercises & Authorized Lab\n\nGuided: Inspect a synthetic JSON cloud audit log.\nIndependent: Identify 3 high-value log sources for a SOC.\n",
+      "knowledgeCheckText": "# CY-10 \u2014 Knowledge Check\n\n1. Explain the core security principle of Logs, Telemetry & Monitoring.\n2. What is one common misconfiguration and how do you fix it?\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "CY-11",
+      "number": 11,
+      "title": "SIEM & SOC Operations",
+      "domain": "CY",
+      "prerequisites": [
+        "CY-10"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "SIEM & SOC Operations"
+      ],
+      "lessons": [
+        {
+          "id": "CY-11.1",
+          "title": "Core Lesson",
+          "body": "# CY-11 \u2014 Detailed Lessons\n\n1. **SPL / KQL:** Filter by `EventID == 4625`, summarize by `Account`, and sort by count.\n2. **Triage:** True Positive vs. False Positive.\n"
+        }
+      ],
+      "assignment": "# CY-11 \u2014 Exercises & Authorized Lab\n\nGuided: Write a KQL/SPL query to detect brute-force patterns in synthetic logs.\nIndependent: Document an L1 alert triage decision.\n",
+      "knowledgeCheckText": "# CY-11 \u2014 Knowledge Check\n\n1. Explain the core security principle of SIEM & SOC Operations.\n2. What is one common misconfiguration and how do you fix it?\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "CY-12",
+      "number": 12,
+      "title": "Incident Response & Digital Forensics",
+      "domain": "CY",
+      "prerequisites": [
+        "CY-11"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Incident Response & Digital Forensics"
+      ],
+      "lessons": [
+        {
+          "id": "CY-12.1",
+          "title": "Core Lesson",
+          "body": "# CY-12 \u2014 Detailed Lessons\n\n1. **Evidence Handling:** Preserve volatile memory/logs before rebooting.\n"
+        }
+      ],
+      "assignment": "# CY-12 \u2014 Exercises & Authorized Lab\n\nGuided: Walk through a tabletop phishing incident.\nIndependent: Write a 1-page Incident Response report.\n",
+      "knowledgeCheckText": "# CY-12 \u2014 Knowledge Check\n\n1. Explain the core security principle of Incident Response & Digital Forensics.\n2. What is one common misconfiguration and how do you fix it?\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "CY-13",
+      "number": 13,
+      "title": "Threat Intelligence & Detection Engineering",
+      "domain": "CY",
+      "prerequisites": [
+        "CY-12"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Threat Intelligence & Detection Engineering"
+      ],
+      "lessons": [
+        {
+          "id": "CY-13.1",
+          "title": "Core Lesson",
+          "body": "# CY-13 \u2014 Detailed Lessons\n\n1. **Pyramid of Pain:** Hashes are easy for attackers to change; TTPs are hard.\n"
+        }
+      ],
+      "assignment": "# CY-13 \u2014 Exercises & Authorized Lab\n\nGuided: Read a sample Sigma rule.\nIndependent: Write a detection rule for suspicious PowerShell encoded commands.\n",
+      "knowledgeCheckText": "# CY-13 \u2014 Knowledge Check\n\n1. Explain the core security principle of Threat Intelligence & Detection Engineering.\n2. What is one common misconfiguration and how do you fix it?\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "CY-14",
+      "number": 14,
+      "title": "Vulnerability Management & Secure Configuration",
+      "domain": "CY",
+      "prerequisites": [
+        "CY-13"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Vulnerability Management & Secure Configuration"
+      ],
+      "lessons": [
+        {
+          "id": "CY-14.1",
+          "title": "Core Lesson",
+          "body": "# CY-14 \u2014 Detailed Lessons\n\n1. **Authorized Lab Only:** Scan only owned local VMs; verify patches.\n"
+        }
+      ],
+      "assignment": "# CY-14 \u2014 Exercises & Authorized Lab\n\nGuided: Interpret a sample vulnerability scan report.\nIndependent: Prioritize 5 CVEs for remediation with justification.\n",
+      "knowledgeCheckText": "# CY-14 \u2014 Knowledge Check\n\n1. Explain the core security principle of Vulnerability Management & Secure Configuration.\n2. What is one common misconfiguration and how do you fix it?\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "CY-15",
+      "number": 15,
+      "title": "Web, Application & API Security",
+      "domain": "CY",
+      "prerequisites": [
+        "CY-14"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Web, Application & API Security"
+      ],
+      "lessons": [
+        {
+          "id": "CY-15.1",
+          "title": "Core Lesson",
+          "body": "# CY-15 \u2014 Detailed Lessons\n\n1. **OWASP Juice Shop / DVWA (Local Lab Only):** Observe how parameterized queries prevent SQLi.\n"
+        }
+      ],
+      "assignment": "# CY-15 \u2014 Exercises & Authorized Lab\n\nGuided: Inspect an insecure vs. parameterized SQL query.\nIndependent: Document 3 OWASP Top 10 mitigations.\n",
+      "knowledgeCheckText": "# CY-15 \u2014 Knowledge Check\n\n1. Explain the core security principle of Web, Application & API Security.\n2. What is one common misconfiguration and how do you fix it?\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "CY-16",
+      "number": 16,
+      "title": "Cloud Security, Governance & Compliance",
+      "domain": "CY",
+      "prerequisites": [
+        "CY-15"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Cloud Security, Governance & Compliance"
+      ],
+      "lessons": [
+        {
+          "id": "CY-16.1",
+          "title": "Core Lesson",
+          "body": "# CY-16 \u2014 Detailed Lessons\n\n1. **Shared Responsibility:** Cloud provider secures the cloud; customer secures data/IAM *in* the cloud.\n"
+        }
+      ],
+      "assignment": "# CY-16 \u2014 Exercises & Authorized Lab\n\nGuided: Review a sample overly-permissive IAM policy.\nIndependent: Map 5 controls to ISO 27001 / SOC 2.\n",
+      "knowledgeCheckText": "# CY-16 \u2014 Knowledge Check\n\n1. Explain the core security principle of Cloud Security, Governance & Compliance.\n2. What is one common misconfiguration and how do you fix it?\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "CY-17",
+      "number": 17,
+      "title": "Specialisation Labs & Security Capstone",
+      "domain": "CY",
+      "prerequisites": [
+        "CY-16"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Specialisation Labs & Security Capstone"
+      ],
+      "lessons": [
+        {
+          "id": "CY-17.1",
+          "title": "Core Lesson",
+          "body": "# CY-17 \u2014 Detailed Lessons\n\n1. **Capstone:** Combine log analysis, SIEM triage, and remediation recommendations.\n"
+        }
+      ],
+      "assignment": "# CY-17 \u2014 Exercises & Authorized Lab\n\nGuided: Scope your capstone lab.\nIndependent: Deliver full investigation & hardening report.\n",
+      "knowledgeCheckText": "# CY-17 \u2014 Knowledge Check\n\n1. Explain the core security principle of Specialisation Labs & Security Capstone.\n2. What is one common misconfiguration and how do you fix it?\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    }
+  ],
+  "projects": [
+    {
+      "id": "CY-PRJ-01",
+      "title": "Local Lab Network Inventory",
+      "level": "Beginner",
+      "tools": [
+        "Local VM"
+      ],
+      "status": "Planned",
+      "problem": "Map local VM ports and services.",
+      "deliverables": [
+        "Baseline report"
+      ],
+      "modules": [
+        "CY-01",
+        "CY-02"
+      ]
+    },
+    {
+      "id": "CY-PRJ-02",
+      "title": "Linux & Windows Hardening",
+      "level": "Beginner",
+      "tools": [
+        "Linux/Win VM"
+      ],
+      "status": "Planned",
+      "problem": "Apply 10-point CIS-style checklist.",
+      "deliverables": [
+        "Hardening report"
+      ],
+      "modules": [
+        "CY-03",
+        "CY-04",
+        "CY-09"
+      ]
+    },
+    {
+      "id": "CY-PRJ-03",
+      "title": "Security Log Python Parser",
+      "level": "Intermediate",
+      "tools": [
+        "Python"
+      ],
+      "status": "Planned",
+      "problem": "Parse synthetic auth logs for brute-force.",
+      "deliverables": [
+        "Parser script"
+      ],
+      "modules": [
+        "CY-05",
+        "CY-10"
+      ]
+    },
+    {
+      "id": "CY-PRJ-04",
+      "title": "SIEM Alert Triage (Splunk/Sentinel)",
+      "level": "Intermediate",
+      "tools": [
+        "Splunk/Sentinel"
+      ],
+      "status": "Planned",
+      "problem": "Triage synthetic alerts with SPL/KQL.",
+      "deliverables": [
+        "Triage report"
+      ],
+      "modules": [
+        "CY-11"
+      ]
+    },
+    {
+      "id": "CY-PRJ-05",
+      "title": "Incident Response Simulation",
+      "level": "Intermediate",
+      "tools": [
+        "PICERL",
+        "Sigma"
+      ],
+      "status": "Planned",
+      "problem": "Tabletop phishing IR report.",
+      "deliverables": [
+        "IR report"
+      ],
+      "modules": [
+        "CY-12",
+        "CY-13"
+      ]
+    },
+    {
+      "id": "CY-PRJ-06",
+      "title": "Authorized VM Vulnerability Scan",
+      "level": "Advanced",
+      "tools": [
+        "Isolated VM"
+      ],
+      "status": "Planned",
+      "problem": "Prioritize 5 CVEs by CVSS.",
+      "deliverables": [
+        "Remediation plan"
+      ],
+      "modules": [
+        "CY-14"
+      ]
+    },
+    {
+      "id": "CY-PRJ-07",
+      "title": "Local Web App Security Lab",
+      "level": "Advanced",
+      "tools": [
+        "OWASP Juice Shop"
+      ],
+      "status": "Planned",
+      "problem": "Test OWASP Top 10 in local lab.",
+      "deliverables": [
+        "Lab report + cleanup"
+      ],
+      "modules": [
+        "CY-15"
+      ]
+    },
+    {
+      "id": "CY-PRJ-08",
+      "title": "Cloud IAM & SOC Capstone",
+      "level": "Capstone",
+      "tools": [
+        "IAM",
+        "SIEM"
+      ],
+      "status": "Planned",
+      "problem": "Harden IAM policy + SOC investigation.",
+      "deliverables": [
+        "Capstone repo"
+      ],
+      "modules": [
+        "CY-16",
+        "CY-17"
+      ]
+    }
+  ],
+  "interviewQuestions": [
+    {
+      "id": "CY-IQ-01",
+      "level": "Level 1 \u2014 Foundation",
+      "subject": "Networking",
+      "module": "CY-02",
+      "q": "Explain the TCP 3-way handshake.",
+      "a": "SYN -> SYN-ACK -> ACK."
+    },
+    {
+      "id": "CY-IQ-02",
+      "level": "Level 3 \u2014 Intermediate",
+      "subject": "SOC",
+      "module": "CY-11",
+      "q": "How do you triage 500 failed SSH logins?",
+      "a": "Filter by source IP, check for any subsequent 4624 success, and escalate if compromised."
+    }
+  ]
+}

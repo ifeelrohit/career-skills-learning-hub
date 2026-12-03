@@ -1,0 +1,3 @@
+# AI / ML ENGINEER LEARNING CONTENT INDEX
+
+17 modules (`AI-01` through `AI-17`), each containing `README.md`, `LESSONS.md`, `EXERCISES_AND_ASSIGNMENT.md`, `KNOWLEDGE_CHECK.md`, and `ASSESSMENT_RUBRIC.md`.

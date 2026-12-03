@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Interview Prep — Data Analytics Learning Hub</title>
+  <title>Interview Prep — Career Skills Learning Hub</title>
   <link rel="stylesheet" href="./assets/css/styles.css">
 </head>
 <body>
   <header>
     <div class="nav-wrap">
-      <a class="brand" href="./index.html">Data Analytics Learning Hub</a>
+      <a class="brand" href="./index.html">Career Skills Learning Hub</a>
       <nav aria-label="Main navigation">
         <a href="./index.html">Dashboard</a>
-        <a href="./roadmap.html">Roadmap</a>
+        <a href="./roadmap.html">Roadmaps</a>
         <a href="./projects.html">Projects</a>
         <a href="./interview-prep.html" aria-current="page">Interview Prep</a>
         <a href="./resources.html">Resources</a>
@@ -23,44 +23,49 @@
   <main>
     <h1>Interview Question Bank</h1>
     <div class="filters">
+      <select id="iq-academy" aria-label="Filter by academy">
+        <option value="da">Data Analyst</option>
+        <option value="va">Virtual Assistant</option>
+        <option value="aiml">AI / ML Engineer</option>
+        <option value="cyber">Cybersecurity</option>
+      </select>
       <input id="search-q" type="search" placeholder="Search questions..." aria-label="Search questions">
       <select id="filter-level" aria-label="Filter by difficulty level"><option value="">All Levels</option></select>
-      <select id="filter-subject" aria-label="Filter by subject"><option value="">All Subjects</option></select>
     </div>
     <div id="iq-list" class="grid"></div>
   </main>
-  <footer><p>Data Analytics Learning Hub</p></footer>
+  <footer><p>Career Skills Learning Hub</p></footer>
   <script src="./assets/js/app.js"></script>
   <script>
-    loadCurriculum().then(data => {
-      const levels = [...new Set(data.interviewQuestions.map(q => q.level))];
-      const subjects = [...new Set(data.interviewQuestions.map(q => q.subject))];
-      const lvlSel = document.getElementById('filter-level');
-      const subSel = document.getElementById('filter-subject');
-      levels.forEach(l => lvlSel.innerHTML += `<option value="${l}">${l}</option>`);
-      subjects.forEach(s => subSel.innerHTML += `<option value="${s}">${s}</option>`);
+    const acSel = document.getElementById('iq-academy');
+    const lvlSel = document.getElementById('filter-level');
+    let currentQuestions = [];
 
-      function render() {
-        const term = document.getElementById('search-q').value.toLowerCase();
-        const lv = lvlSel.value;
-        const sb = subSel.value;
-        const filtered = data.interviewQuestions.filter(q =>
-          (!lv || q.level === lv) &&
-          (!sb || q.subject === sb) &&
-          (!term || q.q.toLowerCase().includes(term) || q.a.toLowerCase().includes(term))
-        );
-        document.getElementById('iq-list').innerHTML = filtered.length ? filtered.map(q => `
-          <article class="card">
-            <span class="badge">${q.level}</span> <span class="badge">${q.subject}</span> <span class="badge">${q.module}</span>
-            <h2 style="margin:0.5rem 0;font-size:1.1rem;">${q.q}</h2>
-            <p><strong>Expected Answer:</strong> ${q.a}</p>
-          </article>`).join('') : '<p>No matching questions found.</p>';
-      }
-      document.getElementById('search-q').addEventListener('input', render);
-      lvlSel.addEventListener('change', render);
-      subSel.addEventListener('change', render);
-      render();
-    });
+    function loadAndRender() {
+      loadAcademyData(acSel.value).then(data => {
+        currentQuestions = data.interviewQuestions || [];
+        const levels = [...new Set(currentQuestions.map(q => q.level))];
+        lvlSel.innerHTML = '<option value="">All Levels</option>' + levels.map(l => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join('');
+        renderList();
+      });
+    }
+
+    function renderList() {
+      const term = document.getElementById('search-q').value.toLowerCase();
+      const lv = lvlSel.value;
+      const filtered = currentQuestions.filter(q => (!lv || q.level === lv) && (!term || q.q.toLowerCase().includes(term) || q.a.toLowerCase().includes(term)));
+      document.getElementById('iq-list').innerHTML = filtered.length ? filtered.map(q => `
+        <article class="card">
+          <span class="badge">${escapeHtml(q.level)}</span> <span class="badge">${escapeHtml(q.subject)}</span> <span class="badge">${escapeHtml(q.module)}</span>
+          <h2 style="margin:0.5rem 0;font-size:1.1rem;">${escapeHtml(q.q)}</h2>
+          <p><strong>Expected Answer:</strong> ${escapeHtml(q.a)}</p>
+        </article>`).join('') : '<p>No matching questions found.</p>';
+    }
+
+    acSel.addEventListener('change', loadAndRender);
+    lvlSel.addEventListener('change', renderList);
+    document.getElementById('search-q').addEventListener('input', renderList);
+    loadAndRender();
   </script>
 </body>
 </html>

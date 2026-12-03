@@ -1,0 +1,442 @@
+{
+  "modules": [
+    {
+      "id": "VA-01",
+      "number": 1,
+      "title": "Digital, Computer & Internet Literacy",
+      "domain": "VA",
+      "prerequisites": [],
+      "contentStatus": "ready",
+      "objectives": [
+        "Digital, Computer & Internet Literacy"
+      ],
+      "lessons": [
+        {
+          "id": "VA-01.1",
+          "title": "Core Lesson",
+          "body": "# VA-01 \u2014 Detailed Lessons\n\n1. **File Organization:** Use `YYYY-MM-DD_Client_DocumentType_v1` naming.\n2. **Cloud Sharing:** Never set client folders to 'Anyone with link can edit'; use specific email invites.\n3. **Remote Readiness:** Wing Assistant (`JD-VA-01`) requires 25+ Mbps wired internet, backup power, and noise-canceling audio.\n"
+        }
+      ],
+      "assignment": "# VA-01 \u2014 Exercises & Assessment Rubric\n\n## Practical Assignment\nA fictional client (Apex Retail) shares a Google Drive folder. Organize 10 messy files into `/01_Admin`, `/02_Finance`, `/03_Operations` and verify 2FA is enabled.\n\n## Rubric\n- **Pass:** Accurate, organized, zero confidential data leaks, clear formatting.\n- **Revisit:** Missing steps, formula/formatting errors, or unclear communication.\n",
+      "knowledgeCheckText": "# VA-01 \u2014 Knowledge Check & Answer Key\n\n1. Why is 'Anyone with link can edit' risky? (Answer: Exposes confidential client files to anyone who gets the URL.)\n2. What is the purpose of 2FA? (Answer: Adds a second verification factor beyond a password.)\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "VA-02",
+      "number": 2,
+      "title": "Professional Communication & Business Writing",
+      "domain": "VA",
+      "prerequisites": [
+        "VA-01"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Professional Communication & Business Writing"
+      ],
+      "lessons": [
+        {
+          "id": "VA-02.1",
+          "title": "Core Lesson",
+          "body": "# VA-02 \u2014 Detailed Lessons\n\n1. **BLUF Method (Bottom Line Up Front):** Put the key ask or decision in the first 2 sentences.\n2. **Async Updates:** Include Status, Blocker, and Next Step.\n3. **Common Mistake:** Writing long paragraphs without bullet points or clear deadlines.\n"
+        }
+      ],
+      "assignment": "# VA-02 \u2014 Exercises & Assessment Rubric\n\n## Practical Assignment\nDraft a 4-sentence status update to a fictional founder explaining that 2 vendor quotes are ready and 1 is pending.\n\n## Rubric\n- **Pass:** Accurate, organized, zero confidential data leaks, clear formatting.\n- **Revisit:** Missing steps, formula/formatting errors, or unclear communication.\n",
+      "knowledgeCheckText": "# VA-02 \u2014 Knowledge Check & Answer Key\n\n1. What does BLUF stand for? (Answer: Bottom Line Up Front.)\n2. What 3 items belong in an async update? (Answer: Status, Blocker, Next Step.)\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "VA-03",
+      "number": 3,
+      "title": "Email, Inbox Triage & Executive Calendar Management",
+      "domain": "VA",
+      "prerequisites": [
+        "VA-02"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Email, Inbox Triage & Executive Calendar Management"
+      ],
+      "lessons": [
+        {
+          "id": "VA-03.1",
+          "title": "Core Lesson",
+          "body": "# VA-03 \u2014 Detailed Lessons\n\n1. **4D Inbox Rule:** Delete, Delegate, Do (<2 min), Defer (Task/Calendar).\n2. **Time-Zone Math:** Always confirm time zones explicitly (e.g., `10:00 AM EST / 8:30 PM IST`).\n3. **Meeting Prep:** Send agenda 24h prior; send minutes + action items within 2h after.\n"
+        }
+      ],
+      "assignment": "# VA-03 \u2014 Exercises & Assessment Rubric\n\n## Practical Assignment\nTriage 8 fictional emails into Urgent/Action/FYI/Archive and schedule a 30-min US-IST overlap meeting.\n\n## Rubric\n- **Pass:** Accurate, organized, zero confidential data leaks, clear formatting.\n- **Revisit:** Missing steps, formula/formatting errors, or unclear communication.\n",
+      "knowledgeCheckText": "# VA-03 \u2014 Knowledge Check & Answer Key\n\n1. What is the 4D rule? (Answer: Delete, Delegate, Do, Defer.)\n2. When should meeting minutes be sent? (Answer: Within 2 hours of the meeting.)\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "VA-04",
+      "number": 4,
+      "title": "Spreadsheets (Excel & Google Sheets) & Docs",
+      "domain": "VA",
+      "prerequisites": [
+        "VA-03"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Spreadsheets (Excel & Google Sheets) & Docs"
+      ],
+      "lessons": [
+        {
+          "id": "VA-04.1",
+          "title": "Core Lesson",
+          "body": "# VA-04 \u2014 Detailed Lessons\n\n1. **Core Formulas:** `TRIM()` for extra spaces, `SUMIFS()` for conditional totals, `XLOOKUP()` for merging tables.\n2. **Common Mistake:** Hardcoding totals instead of using dynamic formulas.\n"
+        }
+      ],
+      "assignment": "# VA-04 \u2014 Exercises & Assessment Rubric\n\n## Practical Assignment\nClean a fictional 30-row expense sheet and build a PivotTable summary by department.\n\n## Rubric\n- **Pass:** Accurate, organized, zero confidential data leaks, clear formatting.\n- **Revisit:** Missing steps, formula/formatting errors, or unclear communication.\n",
+      "knowledgeCheckText": "# VA-04 \u2014 Knowledge Check & Answer Key\n\n1. Which function removes extra spaces? (Answer: `TRIM()`.)\n2. Why use `SUMIFS` instead of manual addition? (Answer: Updates automatically when rows change.)\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "VA-05",
+      "number": 5,
+      "title": "Internet Research & Information Verification",
+      "domain": "VA",
+      "prerequisites": [
+        "VA-04"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Internet Research & Information Verification"
+      ],
+      "lessons": [
+        {
+          "id": "VA-05.1",
+          "title": "Core Lesson",
+          "body": "# VA-05 \u2014 Detailed Lessons\n\n1. **Search Operators:** Use `site:`, quotes `\"...\"`, and `filetype:pdf`.\n2. **Verification:** Cross-check pricing/specs across at least 2 official sources.\n"
+        }
+      ],
+      "assignment": "# VA-05 \u2014 Exercises & Assessment Rubric\n\n## Practical Assignment\nResearch 3 fictional-scenario cloud storage providers, compare pricing/features in a table, and recommend one.\n\n## Rubric\n- **Pass:** Accurate, organized, zero confidential data leaks, clear formatting.\n- **Revisit:** Missing steps, formula/formatting errors, or unclear communication.\n",
+      "knowledgeCheckText": "# VA-05 \u2014 Knowledge Check & Answer Key\n\n1. What does `site:gov.in` do? (Answer: Restricts search results to `.gov.in` domains.)\n2. Why verify across 2+ sources? (Answer: Prevents relying on outdated or biased blogs.)\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "VA-06",
+      "number": 6,
+      "title": "CRM & Lead Management Operations",
+      "domain": "VA",
+      "prerequisites": [
+        "VA-05"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "CRM & Lead Management Operations"
+      ],
+      "lessons": [
+        {
+          "id": "VA-06.1",
+          "title": "Core Lesson",
+          "body": "# VA-06 \u2014 Detailed Lessons\n\n1. **Pipeline Stages:** Lead \u2192 Qualified \u2192 Proposal \u2192 Negotiation \u2192 Closed Won/Lost.\n2. **Data Hygiene:** Deduplicate contacts and standardize phone/email formats.\n"
+        }
+      ],
+      "assignment": "# VA-06 \u2014 Exercises & Assessment Rubric\n\n## Practical Assignment\nImport 15 fictional leads into a CRM/Sheet tracker, assign stages, and flag overdue follow-ups.\n\n## Rubric\n- **Pass:** Accurate, organized, zero confidential data leaks, clear formatting.\n- **Revisit:** Missing steps, formula/formatting errors, or unclear communication.\n",
+      "knowledgeCheckText": "# VA-06 \u2014 Knowledge Check & Answer Key\n\n1. Why deduplicate CRM records? (Answer: Prevents embarrassing double-emails and skewed pipeline metrics.)\n2. What is a follow-up cadence? (Answer: A scheduled sequence of touchpoints.)\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "VA-07",
+      "number": 7,
+      "title": "E-commerce & Inventory Administration",
+      "domain": "VA",
+      "prerequisites": [
+        "VA-06"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "E-commerce & Inventory Administration"
+      ],
+      "lessons": [
+        {
+          "id": "VA-07.1",
+          "title": "Core Lesson",
+          "body": "# VA-07 \u2014 Detailed Lessons\n\n1. **SKU Management:** Keep SKU codes unique and consistent.\n2. **Order & Return Tracking:** Log order ID, status, tracking number, and refund reason.\n"
+        }
+      ],
+      "assignment": "# VA-07 \u2014 Exercises & Assessment Rubric\n\n## Practical Assignment\nAudit a fictional 25-SKU inventory CSV, flag low-stock items (<10 units), and draft 2 customer return replies.\n\n## Rubric\n- **Pass:** Accurate, organized, zero confidential data leaks, clear formatting.\n- **Revisit:** Missing steps, formula/formatting errors, or unclear communication.\n",
+      "knowledgeCheckText": "# VA-07 \u2014 Knowledge Check & Answer Key\n\n1. What is an SKU? (Answer: Stock Keeping Unit, a unique product identifier.)\n2. Why flag low-stock items early? (Answer: Prevents stock-outs and cancelled orders.)\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "VA-08",
+      "number": 8,
+      "title": "Customer Support & Project Coordination",
+      "domain": "VA",
+      "prerequisites": [
+        "VA-07"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Customer Support & Project Coordination"
+      ],
+      "lessons": [
+        {
+          "id": "VA-08.1",
+          "title": "Core Lesson",
+          "body": "# VA-08 \u2014 Detailed Lessons\n\n1. **Ticket Triage:** P1 (Outage/Billing), P2 (Functional Bug), P3 (How-to/Feature).\n2. **Project Follow-up:** Track Owner, Due Date, and Status.\n"
+        }
+      ],
+      "assignment": "# VA-08 \u2014 Exercises & Assessment Rubric\n\n## Practical Assignment\nTriage 6 fictional support tickets and build a 5-task project board with owners and due dates.\n\n## Rubric\n- **Pass:** Accurate, organized, zero confidential data leaks, clear formatting.\n- **Revisit:** Missing steps, formula/formatting errors, or unclear communication.\n",
+      "knowledgeCheckText": "# VA-08 \u2014 Knowledge Check & Answer Key\n\n1. What is an SLA? (Answer: Service Level Agreement\u2014target response/resolution time.)\n2. What 3 fields must every task have? (Answer: Owner, Due Date, Status.)\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "VA-09",
+      "number": 9,
+      "title": "Finance & Bookkeeping Support + SOP Documentation",
+      "domain": "VA",
+      "prerequisites": [
+        "VA-08"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Finance & Bookkeeping Support + SOP Documentation"
+      ],
+      "lessons": [
+        {
+          "id": "VA-09.1",
+          "title": "Core Lesson",
+          "body": "# VA-09 \u2014 Detailed Lessons\n\n1. **Invoice Tracking:** Log Invoice #, Vendor, Amount, Due Date, Paid Status.\n2. **SOP Structure:** Purpose, Scope, Step-by-Step Procedure, Owner, Last Updated.\n"
+        }
+      ],
+      "assignment": "# VA-09 \u2014 Exercises & Assessment Rubric\n\n## Practical Assignment\nReconcile 10 fictional invoices against bank entries and write a 1-page SOP for monthly expense reporting.\n\n## Rubric\n- **Pass:** Accurate, organized, zero confidential data leaks, clear formatting.\n- **Revisit:** Missing steps, formula/formatting errors, or unclear communication.\n",
+      "knowledgeCheckText": "# VA-09 \u2014 Knowledge Check & Answer Key\n\n1. Why write SOPs? (Answer: Makes processes repeatable and reduces errors.)\n2. What is invoice reconciliation? (Answer: Matching invoices against actual payments.)\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "VA-10",
+      "number": 10,
+      "title": "AI-Assisted Productivity",
+      "domain": "VA",
+      "prerequisites": [
+        "VA-09"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "AI-Assisted Productivity"
+      ],
+      "lessons": [
+        {
+          "id": "VA-10.1",
+          "title": "Core Lesson",
+          "body": "# VA-10 \u2014 Detailed Lessons\n\n1. **Prompting:** Role + Context + Task + Format.\n2. **Confidentiality Rule:** NEVER paste client PII, passwords, or financial secrets into public AI tools.\n3. **Verification:** Always fact-check AI outputs for hallucinations before sending.\n"
+        }
+      ],
+      "assignment": "# VA-10 \u2014 Exercises & Assessment Rubric\n\n## Practical Assignment\nUse AI to summarize a fictional meeting transcript into action items, then verify every date and owner manually.\n\n## Rubric\n- **Pass:** Accurate, organized, zero confidential data leaks, clear formatting.\n- **Revisit:** Missing steps, formula/formatting errors, or unclear communication.\n",
+      "knowledgeCheckText": "# VA-10 \u2014 Knowledge Check & Answer Key\n\n1. Should you paste client PII into public AI? (Answer: No, never.)\n2. What is an AI hallucination? (Answer: Confident but false or fabricated output.)\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "VA-11",
+      "number": 11,
+      "title": "Workflow Automation (No-Code)",
+      "domain": "VA",
+      "prerequisites": [
+        "VA-10"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Workflow Automation (No-Code)"
+      ],
+      "lessons": [
+        {
+          "id": "VA-11.1",
+          "title": "Core Lesson",
+          "body": "# VA-11 \u2014 Detailed Lessons\n\n1. **Trigger \u2192 Filter \u2192 Action:** e.g., New Form Submission \u2192 Add to Sheet \u2192 Notify Slack.\n2. **Human Approval:** Never auto-send external client emails or payments without human review.\n"
+        }
+      ],
+      "assignment": "# VA-11 \u2014 Exercises & Assessment Rubric\n\n## Practical Assignment\nDesign a 3-step no-code workflow diagram (Form \u2192 CRM/Sheet \u2192 Slack alert) with an error-handling step.\n\n## Rubric\n- **Pass:** Accurate, organized, zero confidential data leaks, clear formatting.\n- **Revisit:** Missing steps, formula/formatting errors, or unclear communication.\n",
+      "knowledgeCheckText": "# VA-11 \u2014 Knowledge Check & Answer Key\n\n1. What is a Trigger in automation? (Answer: The event that starts the workflow.)\n2. Why keep human approval on external emails? (Answer: Prevents automated mistakes reaching clients.)\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    },
+    {
+      "id": "VA-12",
+      "number": 12,
+      "title": "Client Management, Freelance Ops & Executive Support",
+      "domain": "VA",
+      "prerequisites": [
+        "VA-11"
+      ],
+      "contentStatus": "ready",
+      "objectives": [
+        "Client Management, Freelance Ops & Executive Support"
+      ],
+      "lessons": [
+        {
+          "id": "VA-12.1",
+          "title": "Core Lesson",
+          "body": "# VA-12 \u2014 Detailed Lessons\n\n1. **Client Onboarding:** Kickoff checklist, access/NDA, communication cadence, boundary setting.\n2. **Portfolio:** Showcase anonymized SOPs, MIS trackers, and automation workflows.\n"
+        }
+      ],
+      "assignment": "# VA-12 \u2014 Exercises & Assessment Rubric\n\n## Practical Assignment\nCreate a complete Client Onboarding Checklist and a 1-page VA Service Portfolio summary.\n\n## Rubric\n- **Pass:** Accurate, organized, zero confidential data leaks, clear formatting.\n- **Revisit:** Missing steps, formula/formatting errors, or unclear communication.\n",
+      "knowledgeCheckText": "# VA-12 \u2014 Knowledge Check & Answer Key\n\n1. What is scope creep? (Answer: Unplanned extra work outside the agreed contract.)\n2. Why anonymize portfolio samples? (Answer: Protects client confidentiality.)\n",
+      "completionCriteria": "Complete practical assignment and pass knowledge check (>= 80%)."
+    }
+  ],
+  "projects": [
+    {
+      "id": "VA-PRJ-01",
+      "title": "Executive Assistant Command Centre",
+      "level": "Beginner",
+      "tools": [
+        "Google Workspace",
+        "Calendar"
+      ],
+      "status": "Planned",
+      "problem": "Triage inbox and resolve US/IST calendar conflicts.",
+      "deliverables": [
+        "Triage rules",
+        "Calendar SOP"
+      ],
+      "modules": [
+        "VA-01",
+        "VA-03"
+      ]
+    },
+    {
+      "id": "VA-PRJ-02",
+      "title": "Business Research & Vendor Comparison",
+      "level": "Beginner",
+      "tools": [
+        "Google Sheets"
+      ],
+      "status": "Planned",
+      "problem": "Compare 3 vendors and recommend one.",
+      "deliverables": [
+        "Comparison sheet",
+        "Executive brief"
+      ],
+      "modules": [
+        "VA-04",
+        "VA-05"
+      ]
+    },
+    {
+      "id": "VA-PRJ-03",
+      "title": "CRM & Lead Management System",
+      "level": "Intermediate",
+      "tools": [
+        "HubSpot/Zoho",
+        "Sheets"
+      ],
+      "status": "Planned",
+      "problem": "Deduplicate leads and track pipeline stages.",
+      "deliverables": [
+        "Clean CRM tracker"
+      ],
+      "modules": [
+        "VA-06"
+      ]
+    },
+    {
+      "id": "VA-PRJ-04",
+      "title": "Customer Support Ticket System",
+      "level": "Intermediate",
+      "tools": [
+        "Freshdesk",
+        "Trello"
+      ],
+      "status": "Planned",
+      "problem": "Triage tickets by SLA priority.",
+      "deliverables": [
+        "SLA tracker",
+        "Response macros"
+      ],
+      "modules": [
+        "VA-08"
+      ]
+    },
+    {
+      "id": "VA-PRJ-05",
+      "title": "E-commerce Product & Inventory Admin",
+      "level": "Intermediate",
+      "tools": [
+        "Shopify",
+        "Excel"
+      ],
+      "status": "Planned",
+      "problem": "Audit 30-SKU CSV and flag low stock.",
+      "deliverables": [
+        "Inventory audit"
+      ],
+      "modules": [
+        "VA-07"
+      ]
+    },
+    {
+      "id": "VA-PRJ-06",
+      "title": "Finance Operations & MIS Tracker",
+      "level": "Intermediate",
+      "tools": [
+        "Excel",
+        "Sheets"
+      ],
+      "status": "Planned",
+      "problem": "Reconcile invoices against expense logs.",
+      "deliverables": [
+        "MIS workbook"
+      ],
+      "modules": [
+        "VA-04",
+        "VA-09"
+      ]
+    },
+    {
+      "id": "VA-PRJ-07",
+      "title": "SOP & Process Improvement Docs",
+      "level": "Advanced",
+      "tools": [
+        "Notion",
+        "AI"
+      ],
+      "status": "Planned",
+      "problem": "Write 3 anonymized SOPs with human verification.",
+      "deliverables": [
+        "3 SOP docs"
+      ],
+      "modules": [
+        "VA-09",
+        "VA-10"
+      ]
+    },
+    {
+      "id": "VA-PRJ-08",
+      "title": "AI-Enabled Business Ops Capstone",
+      "level": "Capstone",
+      "tools": [
+        "Zapier/Make",
+        "CRM"
+      ],
+      "status": "Planned",
+      "problem": "Automate Form -> CRM -> Slack with human approval.",
+      "deliverables": [
+        "Workflow diagram",
+        "Demo"
+      ],
+      "modules": [
+        "VA-11",
+        "VA-12"
+      ]
+    }
+  ],
+  "interviewQuestions": [
+    {
+      "id": "VA-IQ-01",
+      "level": "Level 1 \u2014 Foundation",
+      "subject": "Confidentiality",
+      "module": "VA-01",
+      "q": "How do you protect client confidentiality on cloud drives?",
+      "a": "Use least-privilege sharing (specific emails, never public edit links), enable 2FA, and never paste PII into public AI."
+    },
+    {
+      "id": "VA-IQ-02",
+      "level": "Level 2 \u2014 Beginner Practical",
+      "subject": "Calendar",
+      "module": "VA-03",
+      "q": "How do you resolve a US/IST calendar conflict?",
+      "a": "Propose 2 alternative slots with explicit time zones and update the invite."
+    }
+  ]
+}

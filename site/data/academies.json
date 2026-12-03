@@ -1,0 +1,40 @@
+{
+  "academies": [
+    {
+      "id": "da",
+      "name": "Data Analyst",
+      "modulesCount": 14,
+      "levels": "Foundation -> Professional",
+      "projectsCount": 8,
+      "dataFile": "curriculum.json",
+      "description": "Excel, SQL, Python, statistics, Power BI, and business analytics."
+    },
+    {
+      "id": "va",
+      "name": "Virtual Assistant",
+      "modulesCount": 12,
+      "levels": "Foundation -> Professional",
+      "projectsCount": 8,
+      "dataFile": "va-curriculum.json",
+      "description": "Business operations, executive support, CRM, e-commerce, and AI-enabled workflows."
+    },
+    {
+      "id": "aiml",
+      "name": "AI / ML Engineer",
+      "modulesCount": 17,
+      "levels": "Foundation -> Production Ready",
+      "projectsCount": 8,
+      "dataFile": "aiml-curriculum.json",
+      "description": "Python, math, classical ML, PyTorch, LLMs, RAG, FastAPI, Docker, and MLOps."
+    },
+    {
+      "id": "cyber",
+      "name": "Cybersecurity",
+      "modulesCount": 17,
+      "levels": "Foundation -> Production Ready",
+      "projectsCount": 8,
+      "dataFile": "cyber-curriculum.json",
+      "description": "Networking, Linux/Windows, SIEM/SOC, incident response, cloud, GRC, and AI security."
+    }
+  ]
+}

@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Complete Roadmap — Data Analytics Learning Hub</title>
+  <title>Learning Roadmaps — Career Skills Learning Hub</title>
   <link rel="stylesheet" href="./assets/css/styles.css">
 </head>
 <body>
   <header>
     <div class="nav-wrap">
-      <a class="brand" href="./index.html">Data Analytics Learning Hub</a>
+      <a class="brand" href="./index.html">Career Skills Learning Hub</a>
       <nav aria-label="Main navigation">
         <a href="./index.html">Dashboard</a>
-        <a href="./roadmap.html" aria-current="page">Roadmap</a>
+        <a href="./roadmap.html" aria-current="page">Roadmaps</a>
         <a href="./projects.html">Projects</a>
         <a href="./interview-prep.html">Interview Prep</a>
         <a href="./resources.html">Resources</a>
@@ -21,30 +21,44 @@
     </div>
   </header>
   <main>
-    <h1>Complete 14-Module Learning Roadmap</h1>
-    <p>Follow modules in dependency order. No module is marked completed by default.</p>
+    <h1>Academy Learning Roadmaps</h1>
+    <div class="filters">
+      <label for="academy-select"><strong>Select Academy:</strong></label>
+      <select id="academy-select">
+        <option value="da">Data Analyst (14 Modules)</option>
+        <option value="va">Virtual Assistant (12 Modules)</option>
+        <option value="aiml">AI / ML Engineer (17 Modules)</option>
+        <option value="cyber">Cybersecurity (17 Modules)</option>
+      </select>
+    </div>
     <div id="roadmap-list" class="grid grid-2"></div>
   </main>
-  <footer><p>Data Analytics Learning Hub</p></footer>
+  <footer><p>Career Skills Learning Hub</p></footer>
   <script src="./assets/js/app.js"></script>
   <script>
-    loadCurriculum().then(data => {
-      const p = getProgress();
-      document.getElementById('roadmap-list').innerHTML = data.modules.map(m => {
-        const st = p.moduleStatus[m.id] || 'Not Started';
-        const prereq = m.prerequisites.length ? m.prerequisites.join(', ') : 'None';
-        return `<article class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-            <span class="badge">${m.id}</span>
-            ${statusBadge(st)}
-          </div>
-          <h2 style="margin:0.5rem 0;">${m.number}. ${m.title}</h2>
-          <p style="font-size:0.9rem;color:var(--muted);">Domain: ${m.domain} | Prerequisites: ${prereq}</p>
-          <p>${m.objectives[0]}</p>
-          <a class="btn" href="./modules/module.html?id=${m.id}">Open Module</a>
-        </article>`;
-      }).join('');
-    });
+    const sel = document.getElementById('academy-select');
+    sel.value = getAcademyParam();
+    function renderRoadmap(acId) {
+      loadAcademyData(acId).then(data => {
+        const p = getProgress().academies[acId] || {};
+        document.getElementById('roadmap-list').innerHTML = data.modules.map(m => {
+          const st = (p.moduleStatus && p.moduleStatus[m.id]) || 'Not Started';
+          const prereq = m.prerequisites && m.prerequisites.length ? m.prerequisites.join(', ') : 'None';
+          return `<article class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+              <span class="badge">${escapeHtml(m.id)}</span>
+              ${statusBadge(st)}
+            </div>
+            <h2 style="margin:0.5rem 0;">${m.number}. ${escapeHtml(m.title)}</h2>
+            <p style="font-size:0.9rem;color:var(--color-muted);">Prerequisites: ${escapeHtml(prereq)}</p>
+            <p>${escapeHtml((m.objectives && m.objectives[0]) || '')}</p>
+            <a class="btn" href="./modules/module.html?academy=${acId}&id=${escapeHtml(m.id)}">Open Module</a>
+          </article>`;
+        }).join('');
+      });
+    }
+    sel.addEventListener('change', () => renderRoadmap(sel.value));
+    renderRoadmap(sel.value);
   </script>
 </body>
 </html>

@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Data Analytics Learning Hub</title>
+  <title>Career Skills Learning Hub — Four Academies</title>
   <link rel="stylesheet" href="./assets/css/styles.css">
 </head>
 <body>
   <header>
     <div class="nav-wrap">
-      <a class="brand" href="./index.html">Data Analytics Learning Hub</a>
+      <a class="brand" href="./index.html">Career Skills Learning Hub</a>
       <nav aria-label="Main navigation">
         <a href="./index.html" aria-current="page">Dashboard</a>
-        <a href="./roadmap.html">Roadmap</a>
+        <a href="./roadmap.html">Roadmaps</a>
         <a href="./projects.html">Projects</a>
         <a href="./interview-prep.html">Interview Prep</a>
         <a href="./resources.html">Resources</a>
@@ -21,37 +21,44 @@
     </div>
   </header>
   <main>
-    <section class="card" style="margin-bottom:1.5rem;">
-      <h1>Data Analytics Learning Hub</h1>
-      <p>A structured, practical learning roadmap covering data fundamentals, Excel, SQL, Python, statistics, visualisation, Power BI, business analytics, and real-world projects.</p>
-      <div class="progress-bar" aria-label="Overall progress"><div id="overall-fill" class="progress-fill"></div></div>
-      <p id="progress-summary">Loading progress...</p>
+    <section class="card card-accent" style="margin-bottom:1.5rem;">
+      <h1>Career Skills Learning Hub</h1>
+      <p>One unified platform. Four independent career academies with separate progress tracking, practical projects, and interview preparation.</p>
       <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1rem;">
-        <a id="continue-btn" class="btn" href="./modules/module.html?id=MOD-01">Continue Learning</a>
-        <a class="btn btn-secondary" href="./roadmap.html">View Full Roadmap</a>
         <button class="btn btn-secondary" onclick="exportProgress()">Export Progress</button>
         <label class="btn btn-secondary" style="cursor:pointer;">Import Progress<input type="file" accept=".json" hidden onchange="importProgress(this)"></label>
         <button class="btn btn-danger" onclick="resetProgress()">Reset Progress</button>
       </div>
     </section>
 
-    <section class="grid grid-3">
-      <div class="card"><h2>14 Modules</h2><p>Dependency-ordered from Data Fundamentals to Portfolio &amp; GitHub.</p><a href="./roadmap.html">Explore Roadmap &rarr;</a></div>
-      <div class="card"><h2>8 Projects</h2><p>Sales, Finance, Loan TAT, Inventory, Procurement, Productivity, KPIs &amp; Capstone.</p><a href="./projects.html">View Projects &rarr;</a></div>
-      <div class="card"><h2>Interview Bank</h2><p>5 difficulty levels with explanations, examples, and follow-up questions.</p><a href="./interview-prep.html">Practice Questions &rarr;</a></div>
-    </section>
+    <h2>Four Career Academies</h2>
+    <section id="academies-grid" class="grid grid-2"></section>
   </main>
-  <footer><p>Progress is saved locally in your browser (localStorage). It does not sync automatically across devices.</p></footer>
+  <footer><p>Progress is saved independently per academy in your browser (localStorage). It does not sync across devices.</p></footer>
   <script src="./assets/js/app.js"></script>
   <script>
-    loadCurriculum().then(data => {
+    loadAcademies().then(res => {
       const p = getProgress();
-      const completed = Object.values(p.moduleStatus).filter(s => s === 'Completed').length;
-      const pct = Math.round((completed / data.modules.length) * 100);
-      document.getElementById('overall-fill').style.width = pct + '%';
-      const curMod = data.modules.find(m => m.id === p.currentModule) || data.modules[0];
-      document.getElementById('progress-summary').textContent = `${completed} of ${data.modules.length} modules completed (${pct}%). Current: ${curMod.id} — ${curMod.title}`;
-      document.getElementById('continue-btn').href = `./modules/module.html?id=${curMod.id}`;
+      document.getElementById('academies-grid').innerHTML = res.academies.map(ac => {
+        const ap = p.academies[ac.id] || {};
+        const completed = Object.values(ap.moduleStatus || {}).filter(s => s === 'Completed').length;
+        const pct = Math.round((completed / ac.modulesCount) * 100);
+        return `<article class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <span class="badge">${ac.modulesCount} Modules</span>
+            <span class="badge">${ac.projectsCount} Projects</span>
+          </div>
+          <h3 style="margin:0.6rem 0 0.3rem;font-size:1.25rem;">${escapeHtml(ac.name)}</h3>
+          <p>${escapeHtml(ac.description)}</p>
+          <p style="font-size:0.85rem;color:var(--color-muted);">Levels: ${escapeHtml(ac.levels)}</p>
+          <div class="progress-bar" aria-label="${escapeHtml(ac.name)} progress"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <p style="font-size:0.9rem;">${completed} of ${ac.modulesCount} modules completed (${pct}%)</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.75rem;">
+            <a class="btn" href="./modules/module.html?academy=${ac.id}&id=${escapeHtml(ap.currentModule || '')}">Continue Learning</a>
+            <a class="btn btn-secondary" href="./roadmap.html?academy=${ac.id}">Roadmap</a>
+          </div>
+        </article>`;
+      }).join('');
     });
   </script>
 </body>
